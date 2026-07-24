@@ -119,13 +119,15 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 
 ## 🧩 Personalizar Tu Colección
 
-La versión que ves aquí se mantiene como el preset por defecto. Para crear tu propia colección sin perder esta base:
+La versión que ves aquí se mantiene como el preset por defecto. El archivo `data/collection-config.json` es la fuente editable principal, y la aplicación conserva un fallback interno para no romper la versión actual.
+
+Para crear tu propia colección sin perder esta base:
 
 1. Copia `data/collection-config.json` y úsalo como plantilla para cambiar el nombre de la colección, las columnas visibles, los labels y los filtros.
 2. Edita `data/games.json` para reemplazar o ampliar la lista de juegos.
 3. Edita `data/categories.json` para cambiar o ampliar las descripciones de categorías.
-4. Si abres `index.html` directamente, la aplicación seguirá funcionando porque el preset viene embebido dentro del archivo.
-5. Si sirves el proyecto por HTTP, también puede leer los archivos JSON externos como fuente editable.
+4. Si abres `index.html` directamente, la aplicación seguirá funcionando porque el cargador usa un fallback interno cuando no puede leer el archivo de configuración.
+5. Si sirves el proyecto por HTTP, la app usa `data/collection-config.json` como fuente editable principal.
 
 ### Qué puedes cambiar sin romper el preset
 

@@ -493,7 +493,7 @@ function calculateSliderRanges() {
 }
 
 async function loadJsonResource(url) {
-    const inlineId = url === 'data/games.json' ? 'games-data' : url === 'data/categories.json' ? 'categories-data' : url === 'data/collection-config.json' ? 'collection-config-data' : null;
+    const inlineId = url === 'data/games.json' ? 'games-data' : url === 'data/categories.json' ? 'categories-data' : null;
     if (inlineId) {
         const inlineScript = document.getElementById(inlineId);
         if (inlineScript && inlineScript.textContent.trim()) {
