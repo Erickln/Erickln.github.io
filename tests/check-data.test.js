@@ -56,6 +56,10 @@ test('una expansión debe apuntar a un juego base de la lista', () => {
     assertProblem([game(), other({ expansion_de: 'Dune' })], /expansion_de/);
 });
 
+test('detecta una categoría repetida en el mismo juego', () => {
+    assertProblem([game({ categoria2: 'Estrategia' })], /repetida/);
+});
+
 test('detecta categorías sin descripción', () => {
     assertProblem([game({ categoria2: 'Draft' })], /Draft/);
 });

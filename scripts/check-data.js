@@ -113,6 +113,10 @@ function checkGame(game, label, categories) {
         report(`el tiempo mínimo (${game.minplaytime}) es mayor que el máximo (${game.maxplaytime})`);
     }
     
+    const used = CATEGORY_FIELDS.map(field => game[field]).filter(Boolean);
+    new Set(used.filter((category, i) => used.indexOf(category) !== i))
+        .forEach(category => report(`la categoría "${category}" está repetida`));
+    
     CATEGORY_FIELDS.forEach(field => {
         const category = game[field];
         if (!category) return;
