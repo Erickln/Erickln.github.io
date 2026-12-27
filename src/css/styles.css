@@ -800,3 +800,143 @@ td[data-category]:hover {
         grid-column: span 6;
     }
 }
+
+/* Tarjetas (teléfonos) */
+.mobile-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.mobile-sort label {
+    white-space: nowrap;
+}
+
+.mobile-sort .btn-columns {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.card summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.card summary::-webkit-details-marker {
+    display: none;
+}
+
+.card summary::after {
+    content: '▾';
+    color: var(--text-secondary);
+}
+
+.card[open] summary::after {
+    content: '▴';
+}
+
+.card-image {
+    width: 72px;
+    height: 72px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.card-title {
+    font-size: 15px;
+}
+
+.card .ideal-badge {
+    margin-top: 0;
+}
+
+.card-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.card-chip {
+    padding: 1px 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text-primary);
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 10px 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.card-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-category {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.card-category .gambling-gif {
+    width: auto;
+    height: 36px;
+}
+
+/* Tarjetas en pantallas angostas, tabla en las anchas */
+@media (max-width: 767.98px) {
+    .columns-panel,
+    .table-container,
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-sort,
+    .cards,
+    .mobile-only {
+        display: none;
+    }
+}

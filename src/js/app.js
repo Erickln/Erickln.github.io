@@ -25,6 +25,8 @@ const COLUMNS = [
 const NUMERIC_FIELDS = COLUMNS.filter(column => column.numeric).map(column => column.field);
 const CATEGORY_FIELDS = COLUMNS.filter(column => column.category).map(column => column.field);
 const FREEZABLE_COLUMNS = 7; // El menú de congelar llega hasta "Calificación"
+// Campos visibles en las tarjetas, por los que se puede ordenar en teléfonos
+const CARD_SORT_FIELDS = ['juego', 'rank', 'complejidad', 'minplayers', 'maxplayers', 'minplaytime', 'maxplaytime', 'se_jugar'];
 
 // Colores para categorías (se asignan dinámicamente)
 const categoryColors = {};
@@ -214,12 +216,64 @@ function formatCell(game, column, index) {
     }
 }
 
-// Renderizar la tabla
+function formatRange(min, max) {
+    return min === max ? `${min}` : `${min}–${max}`;
+}
+
+function formatStatus(value) {
+    const normalized = (value || '').toLowerCase().trim();
+    if (normalized === 'sí' || normalized === 'si') return 'Sé jugarlo';
+    if (normalized === 'no') return 'No sé jugarlo';
+    return value || '';
+}
+
+function formatCard(game) {
+    const time = formatRange(game.minplaytime, game.maxplaytime);
+    const complexity = getCellColor(game, { field: 'complejidad' });
+    const categories = CATEGORY_FIELDS
+        .map(field => game[field])
+        .filter(Boolean)
+        .map(category => `<button type="button" class="card-category" data-category="${category}" style="background-color: ${getCategoryColor(category)}">${formatCategory(category)}</button>`)
+        .join('');
+    
+    return `
+        <details class="card">
+            <summary>
+                <img src="${game.imagen}" alt="" class="card-image" loading="lazy">
+                <div class="card-info">
+                    <strong class="card-title">${game.juego}</strong>
+                    ${formatIdealBadge(game)}
+                    <span class="card-facts">
+                        <span>👥 ${formatRange(game.minplayers, game.maxplayers)}</span>
+                        <span>⏱️ ${time}${time === 'N/A' ? '' : ' min'}</span>
+                    </span>
+                    <span class="card-facts">
+                        <span class="card-chip" style="border-color: ${complexity}">Complejidad ${formatComplexity(game.complejidad)}</span>
+                        <span class="card-chip" style="border-color: ${getSeJugarColor(game.se_jugar)}; background-color: ${getSeJugarColor(game.se_jugar)}">${formatStatus(game.se_jugar)}</span>
+                    </span>
+                </div>
+            </summary>
+            <div class="card-details">
+                <p>${game.trata}</p>
+                <div class="card-categories">${categories}</div>
+                <p>Rank en BoardGameGeek: ${game.rank}</p>
+            </div>
+        </details>
+    `;
+}
+
+// Renderizar las tarjetas (vista de teléfono)
+function renderCards() {
+    document.getElementById('games-cards').innerHTML = filteredGames.map(formatCard).join('');
+}
+
+// Renderizar la tabla y las tarjetas
 function renderTable() {
     const tbody = document.getElementById('games-tbody');
     const noResults = document.getElementById('no-results');
     
     tbody.innerHTML = '';
+    renderCards();
     
     if (filteredGames.length === 0) {
         noResults.style.display = 'block';
@@ -297,6 +351,11 @@ function sortFilteredGames() {
 
 // Actualizar indicadores de ordenamiento
 function updateSortIndicators(activeField) {
+    document.getElementById('sort-field').value = activeField;
+    const direction = document.getElementById('sort-direction');
+    direction.textContent = currentSort.ascending ? '↑' : '↓';
+    direction.setAttribute('aria-label', currentSort.ascending ? 'Orden ascendente' : 'Orden descendente');
+    
     document.querySelectorAll('.sortable').forEach(th => {
         const field = th.dataset.sort;
         const baseName = th.textContent.replace(/ [↕↑↓]$/, '');
@@ -518,6 +577,18 @@ function buildTableControls() {
 }
 
 buildTableControls();
+
+// Ordenamiento en la vista de tarjetas
+const sortSelect = document.getElementById('sort-field');
+CARD_SORT_FIELDS.forEach(field => {
+    sortSelect.add(new Option(COLUMNS.find(column => column.field === field).label, field));
+});
+sortSelect.addEventListener('change', () => sortTable(sortSelect.value));
+// Ordenar de nuevo por el mismo campo invierte la dirección
+document.getElementById('sort-direction').addEventListener('click', () => sortTable(currentSort.field));
+
+// Las columnas congeladas dependen del ancho de la tabla, que cambia al girar la pantalla
+window.addEventListener('resize', applyFrozenColumns);
 
 // Event listeners
 document.querySelectorAll('.filter-input').forEach(input => {
@@ -770,20 +841,19 @@ function hideCategoryTooltip() {
     }, 200);
 }
 
-// Delegación de eventos para celdas de categoría
-document.getElementById('games-tbody').addEventListener('click', (e) => {
-    const cell = e.target.closest('td[data-category]');
-    if (cell) {
-        const category = cell.dataset.category;
-        if (category) {
-            showCategoryTooltip(e, category);
+// Delegación de eventos para las categorías de la tabla y las tarjetas
+['games-tbody', 'games-cards'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+        const element = e.target.closest('[data-category]');
+        if (element && element.dataset.category) {
+            showCategoryTooltip(e, element.dataset.category);
         }
-    }
+    });
 });
 
 // Cerrar tooltip al hacer click fuera
 document.addEventListener('click', (e) => {
-    if (!e.target.closest('td[data-category]') && !e.target.closest('.category-tooltip')) {
+    if (!e.target.closest('[data-category]') && !e.target.closest('.category-tooltip')) {
         tooltip.style.display = 'none';
     }
 });

@@ -20,11 +20,13 @@
                 <ul>
                     <li><strong>🔍 Filtros:</strong> Escribe cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, rank o categoría. La ★ marca los juegos ideales para ese número de jugadores.</li>
                     <li><strong>🔢 Operadores:</strong> Presiona los botones (≥, ≤, =) para cambiar el tipo de comparación.</li>
-                    <li><strong>📊 Ordenar:</strong> Toca cualquier encabezado de columna con ↕ para ordenar la tabla.</li>
-                    <li><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
-                    <li><strong>❄️ Congelar:</strong> Fija columnas a la izquierda para que no se muevan al desplazarte.</li>
+                    <li class="desktop-only"><strong>📊 Ordenar:</strong> Toca cualquier encabezado de columna con ↕ para ordenar la tabla.</li>
+                    <li class="mobile-only"><strong>📊 Ordenar:</strong> Elige un campo en "Ordenar por" y usa la flecha para invertir el orden.</li>
+                    <li class="mobile-only"><strong>🃏 Detalles:</strong> Toca un juego para ver de qué trata, sus categorías y su rank.</li>
+                    <li class="desktop-only"><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
+                    <li class="desktop-only"><strong>❄️ Congelar:</strong> Fija columnas a la izquierda para que no se muevan al desplazarte.</li>
                     <li><strong>🎨 Colores:</strong> Los colores van de verde (mejor) a rojo (peor) según cada métrica.</li>
-                    <li><strong>ℹ️ Categorías:</strong> Presiona el botón ℹ️ junto a "Categoría" para ver descripciones, o toca una categoría en la tabla.</li>
+                    <li><strong>ℹ️ Categorías:</strong> Presiona el botón ℹ️ junto a "Categoría" para ver descripciones, o toca una categoría de un juego.</li>
                 </ul>
                 <button type="button" id="close-instructions" class="btn-close-instructions">Entendido ✓</button>
             </div>
@@ -96,6 +98,14 @@
                 <label><input type="radio" name="freeze-col" value="-1" checked> Ninguna</label>
             </div>
         </div>
+
+        <!-- Vista de tarjetas para teléfonos -->
+        <div class="mobile-sort">
+            <label for="sort-field">Ordenar por</label>
+            <select id="sort-field" class="filter-input"></select>
+            <button type="button" id="sort-direction" class="btn-columns" aria-label="Orden ascendente">↑</button>
+        </div>
+        <div id="games-cards" class="cards"></div>
 
         <div class="table-container">
             <table id="games-table">

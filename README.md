@@ -47,7 +47,8 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 | Tiempo | Partidas cortas | Partidas largas |
 
 ### 📱 Diseño Responsivo
-- Optimizado para dispositivos móviles
+- En teléfonos, cada juego es una tarjeta; tócala para ver la descripción, las categorías y el rank
+- En pantallas anchas, tabla completa
 - Modo oscuro por defecto
 - Interfaz táctil amigable
 
@@ -95,7 +96,7 @@ Abrir `index.html` con doble clic no funciona, porque el navegador no permite le
 3. Selecciona una categoría del menú desplegable
 4. Los resultados se actualizan automáticamente
 
-### Cómo personalizar la vista:
+### Cómo personalizar la vista (pantallas anchas):
 1. Clic en **⚙️ Columnas** para mostrar/ocultar columnas
 2. Clic en **❄️ Congelar** para fijar columnas al hacer scroll
 3. Clic en cualquier encabezado con ↕ para ordenar
