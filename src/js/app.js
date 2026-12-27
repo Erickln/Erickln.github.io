@@ -900,11 +900,9 @@ function closeInstructions(e) {
 
 const instructionsBtn = document.getElementById('btn-instructions');
 instructionsBtn.addEventListener('click', toggleInstructions);
-instructionsBtn.addEventListener('touchend', toggleInstructions);
 
 const closeInstructionsBtn = document.getElementById('close-instructions');
 closeInstructionsBtn.addEventListener('click', closeInstructions);
-closeInstructionsBtn.addEventListener('touchend', closeInstructions);
 
 async function loadCategoryDescriptions() {
     try {
