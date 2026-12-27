@@ -57,7 +57,8 @@ function playableAlone(list) {
 
 // Complejidad de BoardGameGeek (1 a 5) en palabras
 function difficultyLabel(complexity) {
-    const value = parseFloat(complexity);
+    // Redondear igual que el número que se muestra, para que no se contradigan
+    const value = Number(parseFloat(complexity).toFixed(1));
     if (isNaN(value)) return 'Sin dato';
     if (value < 2) return 'Fácil';
     return value < 3 ? 'Media' : 'Difícil';

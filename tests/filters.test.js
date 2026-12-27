@@ -59,7 +59,7 @@ test('las expansiones no se pueden jugar solas', () => {
 });
 
 test('difficultyLabel traduce la complejidad', () => {
-    assert.deepStrictEqual(['1.9', '2', '2.99', '3', 'N/A'].map(difficultyLabel), ['Fácil', 'Media', 'Media', 'Difícil', 'Sin dato']);
+    assert.deepStrictEqual(['1.9', '1.956', '2.9', '2.99', 'N/A'].map(difficultyLabel), ['Fácil', 'Media', 'Media', 'Difícil', 'Sin dato']);
 });
 
 test('sortGames ordena números como números', () => {
