@@ -275,6 +275,19 @@ function renderCards() {
     document.getElementById('games-cards').innerHTML = filteredGames.map(formatCard).join('');
 }
 
+// Sin filtros resume la colección; con filtros dice cuántos coinciden
+function updateResultsCount() {
+    const element = document.getElementById('results-count');
+    if (filteredGames.length !== games.length) {
+        element.textContent = `Mostrando ${filteredGames.length} de ${games.length}`;
+        return;
+    }
+    const baseGames = playableAlone(games).length;
+    const expansions = games.length - baseGames;
+    const toLearn = games.filter(game => normalizeText(game.se_jugar) === 'no').length;
+    element.textContent = `${baseGames} juegos y ${expansions} expansiones · ${toLearn} por aprender`;
+}
+
 // Renderizar la tabla y las tarjetas
 function renderTable() {
     const tbody = document.getElementById('games-tbody');
@@ -282,6 +295,7 @@ function renderTable() {
     
     tbody.innerHTML = '';
     renderCards();
+    updateResultsCount();
     document.getElementById('btn-random').disabled = playableAlone(filteredGames).length === 0;
     
     if (filteredGames.length === 0) {
@@ -875,6 +889,13 @@ document.addEventListener('keydown', (e) => {
     if (document.getElementById('category-modal').style.display !== 'none') closeCategoryModal();
     tooltip.style.display = 'none';
 });
+
+// ============ VOLVER ARRIBA ============
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+    backToTop.hidden = window.scrollY < 600;
+}, { passive: true });
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // El aviso de categoría es fijo: al desplazarse dejaría de señalar su categoría
 document.addEventListener('scroll', () => {

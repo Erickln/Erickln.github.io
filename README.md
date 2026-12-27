@@ -54,6 +54,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 - En pantallas anchas, tabla completa
 - Modo oscuro por defecto
 - Interfaz táctil amigable
+- Contador de resultados (o resumen de la colección) y botón para volver arriba
 
 ### ℹ️ Información Adicional
 - Tooltips con descripción de categorías
