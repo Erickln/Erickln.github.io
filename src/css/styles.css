@@ -14,7 +14,10 @@
     --text-secondary: #b0b0b0;
     --accent-color: #4CAF50;
     --accent-hover: #45a049;
-    --danger-color: #e53935;
+    --accent-strong: #2e7d32; /* fondo para texto blanco */
+    --accent-strong-hover: #27692a;
+    --accent-text: #81c784; /* texto verde sobre fondo oscuro */
+    --danger-color: #d32f2f;
     --danger-hover: #c62828;
     --row-even: #252525;
     --row-hover: #3a3a3a;
@@ -43,11 +46,17 @@ body {
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
 h1 {
     color: var(--text-primary);
-    margin-bottom: 15px;
     font-size: 20px;
-    text-align: center;
 }
 
 h2 {
@@ -58,11 +67,11 @@ h2 {
 
 /* Botón e instrucciones */
 .btn-instructions {
-    width: 100%;
-    padding: 12px 16px;
-    margin-bottom: 12px;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 8px 12px;
     background-color: var(--bg-tertiary);
-    color: var(--accent-color);
+    color: var(--accent-text);
     border: 1px dashed var(--accent-color);
     border-radius: 8px;
     font-size: 14px;
@@ -101,7 +110,7 @@ h2 {
 }
 
 .instructions-content h3 {
-    color: var(--accent-color);
+    color: var(--accent-text);
     margin: 0 0 12px 0;
     font-size: 16px;
 }
@@ -125,7 +134,7 @@ h2 {
 .btn-close-instructions {
     width: 100%;
     padding: 10px;
-    background-color: var(--accent-color);
+    background-color: var(--accent-strong);
     color: white;
     border: none;
     border-radius: 6px;
@@ -139,7 +148,7 @@ h2 {
 
 .btn-close-instructions:hover,
 .btn-close-instructions:active {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-strong-hover);
 }
 
 .filters-container {
@@ -155,12 +164,54 @@ h2 {
     gap: 8px;
 }
 
+.filter-group-wide {
+    grid-column: span 2;
+}
+
+/* Alinear los campos aunque una de las dos preguntas ocupe dos líneas */
+label[for="filter-players"],
+label[for="filter-time"] {
+    margin-bottom: auto;
+}
+
+.btn-more-filters {
+    grid-column: span 2;
+    min-height: 44px;
+}
+
+.ideal-badge {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffd54f;
+    white-space: nowrap;
+}
+
+.expansion-badge {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #90caf9;
+}
+
+.card .expansion-badge {
+    margin-top: 0;
+}
+
+/* Nombre del juego en la tabla: enlace a BoardGameGeek */
+.bgg-link {
+    color: inherit;
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 3px;
+}
+
 .filter-input {
     width: 100%;
     padding: 8px;
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    font-size: 14px;
+    font-size: 16px; /* con menos de 16px, el iPhone hace zoom al tocar el campo */
     background-color: var(--bg-secondary);
     color: var(--text-primary);
     min-height: 44px; /* Touch-friendly */
@@ -205,10 +256,6 @@ h2 {
     -webkit-tap-highlight-color: transparent;
 }
 
-.filter-operator:focus {
-    outline: none;
-}
-
 .filter-operator:active {
     transform: scale(0.95);
 }
@@ -216,19 +263,19 @@ h2 {
 .filter-operator.op-gte {
     background-color: #1b5e20;
     border-color: #4caf50;
-    color: #a5d6a7;
+    color: #fff;
 }
 
 .filter-operator.op-lte {
     background-color: #b71c1c;
     border-color: #f44336;
-    color: #ef9a9a;
+    color: #fff;
 }
 
 .filter-operator.op-eq {
     background-color: #1565c0;
     border-color: #2196f3;
-    color: #90caf9;
+    color: #fff;
 }
 
 .filter-row .filter-input {
@@ -308,8 +355,78 @@ select.filter-input {
     cursor: pointer;
 }
 
+.filter-search-row {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.filter-search-row .filter-input {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0; /* sin esto, el ancho propio del input manda la casilla abajo */
+}
+
+.filter-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.filter-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent-color);
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.filter-actions button {
+    flex: 1;
+    max-width: 300px;
+}
+
+.btn-random {
+    padding: 12px;
+    background-color: var(--accent-strong);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    min-height: 44px;
+}
+
+.btn-random:hover:not(:disabled),
+.btn-random:active:not(:disabled) {
+    background-color: var(--accent-strong-hover);
+}
+
+.btn-random:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.random-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .btn-clear {
-    grid-column: span 2;
     width: 100%;
     padding: 12px;
     background-color: var(--danger-color);
@@ -424,7 +541,9 @@ thead th.frozen {
 }
 
 .table-container {
-    overflow-x: auto;
+    /* La tabla se desplaza dentro de su propia área, así el encabezado se queda visible */
+    overflow: auto;
+    max-height: calc(100vh - 16px);
     -webkit-overflow-scrolling: touch;
     margin: 0 -10px;
     padding: 0 10px;
@@ -433,6 +552,7 @@ thead th.frozen {
 }
 
 .table-container::-webkit-scrollbar {
+    width: 8px;
     height: 8px;
 }
 
@@ -455,10 +575,10 @@ table {
 }
 
 thead {
-    background-color: var(--accent-color);
+    background-color: var(--accent-strong);
     color: white;
     position: sticky;
-    top: 0;
+    top: -1px; /* tapa la línea de 1px por donde asomaban las filas */
     z-index: 10;
 }
 
@@ -480,7 +600,7 @@ th.sortable {
 
 th.sortable:hover,
 th.sortable:active {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-strong-hover);
 }
 
 .gambling-gif {
@@ -525,6 +645,40 @@ tbody tr:nth-child(even) {
     background-color: var(--row-even);
 }
 
+.results-count {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.page-footer {
+    /* El margen inferior deja libre el botón de volver arriba */
+    padding: 16px 0 calc(64px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.page-footer a {
+    color: var(--accent-text);
+}
+
+.back-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 900;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    font-size: 22px;
+    background-color: var(--accent-strong);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
 .no-results {
     text-align: center;
     padding: 30px 15px;
@@ -534,9 +688,12 @@ tbody tr:nth-child(even) {
 
 /* Botón de ayuda */
 .btn-help {
+    min-width: 32px;
+    min-height: 32px;
     background: none;
     border: none;
     cursor: pointer;
+    color: var(--text-primary);
     font-size: 14px;
     padding: 0 4px;
     vertical-align: middle;
@@ -583,6 +740,8 @@ tbody tr:nth-child(even) {
 }
 
 .modal-close {
+    min-width: 44px;
+    min-height: 44px;
     background: none;
     border: none;
     color: var(--text-secondary);
@@ -598,6 +757,7 @@ tbody tr:nth-child(even) {
 }
 
 .modal-body {
+    overscroll-behavior: contain;
     padding: 16px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -630,7 +790,7 @@ tbody tr:nth-child(even) {
 
 .category-ejemplo {
     font-size: 12px;
-    color: var(--accent-color);
+    color: var(--accent-text);
     line-height: 1.5;
     margin-top: 8px;
     padding-top: 8px;
@@ -685,7 +845,6 @@ td[data-category]:hover {
     
     h1 {
         font-size: 28px;
-        margin-bottom: 20px;
     }
     
     h2 {
@@ -702,10 +861,8 @@ td[data-category]:hover {
         gap: 12px;
     }
     
-    .btn-clear {
-        grid-column: span 3;
-        max-width: 250px;
-        justify-self: center;
+    .filter-group-wide {
+        grid-column: auto;
     }
     
     th {
@@ -746,11 +903,6 @@ td[data-category]:hover {
         gap: 15px;
     }
     
-    .btn-clear {
-        grid-column: span 4;
-        max-width: 300px;
-    }
-    
     th {
         font-size: 13px;
     }
@@ -782,4 +934,199 @@ td[data-category]:hover {
     .btn-clear {
         grid-column: span 6;
     }
+}
+
+/* Tarjetas (teléfonos) */
+.mobile-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.mobile-sort label {
+    white-space: nowrap;
+}
+
+.mobile-sort .btn-columns {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.card summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.card summary::-webkit-details-marker {
+    display: none;
+}
+
+.card summary::after {
+    content: '▾';
+    color: var(--text-secondary);
+}
+
+.card[open] summary::after {
+    content: '▴';
+}
+
+.card-image {
+    width: 72px;
+    height: 72px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.card-title {
+    font-size: 15px;
+}
+
+.card .ideal-badge {
+    margin-top: 0;
+}
+
+.card-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.card-chip {
+    padding: 1px 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text-primary);
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 10px 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-links a {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+.card-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-category {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.card-category .gambling-gif {
+    width: auto;
+    height: 36px;
+}
+
+/* Tarjetas en pantallas angostas, tabla en las anchas */
+@media (max-width: 767.98px) {
+    .filters-container h2,
+    .columns-panel,
+    .table-container,
+    .desktop-only,
+    .filters:not(.show-extra) .filter-extra {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-sort,
+    .cards,
+    .mobile-only {
+        display: none;
+    }
+}
+
+/* Botones dentro de la tabla: se ven como texto, pero funcionan con teclado */
+.sort-button,
+.cell-button {
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+td[data-category]:hover .cell-button {
+    text-decoration: underline;
+}
+
+.filter-label-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Con una ventana abierta, la página de atrás no se desplaza */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Contorno visible al navegar con teclado */
+:is(button, input, select, summary):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }

@@ -25,13 +25,18 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 ## ✨ Características
 
 ### 🔍 Sistema de Filtros Avanzados
-- Filtros numéricos con operadores configurables (≥, ≤, =)
+- "¿Cuántos somos?" muestra los juegos que admiten ese número y marca con ★ aquellos donde es el recomendado
+- "¿Cuánto tiempo tenemos?" muestra los juegos cuya partida más larga cabe en ese tiempo
+- Complejidad y rank con operadores configurables (≥, ≤, =)
+- Búsqueda por nombre (sin importar acentos ni mayúsculas) y opción "Solo los que sé jugar"
+- "Elegir al azar" escoge un juego entre los que pasan los filtros; las expansiones se marcan como tales y no salen al azar
 - Sliders intuitivos para ajustar valores
 - Filtro por categoría de juego
 - Botón para limpiar todos los filtros
 
 ### 📊 Tabla Interactiva
 - **Ordenamiento**: Clic en cualquier columna para ordenar ascendente/descendente
+- **Encabezado fijo**: la tabla se desplaza en su propia área y los títulos quedan a la vista
 - **Columnas personalizables**: Oculta/muestra las columnas que necesites
 - **Congelación de columnas**: Fija columnas a la izquierda para facilitar el scroll horizontal
 - **Código de colores**: Visualización por gradiente (verde → amarillo → rojo) según métricas
@@ -45,9 +50,12 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 | Tiempo | Partidas cortas | Partidas largas |
 
 ### 📱 Diseño Responsivo
-- Optimizado para dispositivos móviles
+- En teléfonos, cada juego es una tarjeta; tócala para ver la descripción, las categorías, el ranking y enlaces para aprender a jugar
+- En pantallas anchas, tabla completa
 - Modo oscuro por defecto
 - Interfaz táctil amigable
+- Contador de resultados (o resumen de la colección) y botón para volver arriba
+- Cada juego enlaza a su página en BoardGameGeek (el nombre en la tabla, un botón en la tarjeta)
 
 ### ℹ️ Información Adicional
 - Tooltips con descripción de categorías
@@ -68,9 +76,13 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   ├── css/
 │   │   └── styles.css      # Estilos y diseño responsivo
 │   └── js/
-│       └── app.js          # Lógica de filtros, ordenamiento y renderizado
+│       ├── filters.js      # Lógica de filtros y orden (también la usan las pruebas)
+│       └── app.js          # Interfaz: tabla, tarjetas y controles
+├── scripts/
+│   ├── check-data.js       # Revisión de los datos
+│   └── update-bgg.js       # Actualización desde BoardGameGeek
+├── tests/                  # Pruebas (node --test)
 ├── data/
-│   ├── collection-config.json # Preset editable de columnas, filtros y categorías
 │   ├── games.json             # Base de datos de juegos (array JSON)
 │   └── categories.json        # Descripciones de categorías
 ├── README.md       # Documentación del proyecto
@@ -79,16 +91,23 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 
 ## 🚀 Uso
 
-1. Abre el archivo `index.html` en cualquier navegador moderno
-2. O visita la página desplegada en GitHub Pages
+1. Visita la página desplegada en GitHub Pages
+2. Para probarla en local, levanta un servidor web en la carpeta del proyecto y abre http://localhost:8000:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abrir `index.html` con doble clic no funciona, porque el navegador no permite leer los archivos de `data/`.
 
 ### Cómo usar los filtros:
-1. Ajusta los valores usando los campos numéricos o sliders
-2. Cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
+1. Elige cuántos son y cuánto tiempo tienen
+2. En complejidad y rank, cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
 3. Selecciona una categoría del menú desplegable
+   - En teléfonos, complejidad, rank y categoría están en **Más filtros**
 4. Los resultados se actualizan automáticamente
 
-### Cómo personalizar la vista:
+### Cómo personalizar la vista (pantallas anchas):
 1. Clic en **⚙️ Columnas** para mostrar/ocultar columnas
 2. Clic en **❄️ Congelar** para fijar columnas al hacer scroll
 3. Clic en cualquier encabezado con ↕ para ordenar
@@ -100,6 +119,7 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 ```javascript
 {
     "juego": "Nombre del Juego",
+    "bgg_id": "Número en la dirección de su página en BGG, o N/A",
     "imagen": "URL de la imagen (150x150 recomendado)",
     "rank": "Posición en BGG",
     "complejidad": "1.000 - 5.000",
@@ -113,31 +133,40 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
     "categoria": "Categoría principal",
     "categoria2": "Categoría secundaria",
     "categoria3": "Categoría terciaria",
-    "se_jugar": "Sí / No"
+    "se_jugar": "Sí / No",
+    "expansion_de": "Solo en expansiones: nombre exacto del juego base"
 }
 ```
 
-## 🧩 Personalizar Tu Colección
+El `bgg_id` es el número que aparece en la dirección de la página del juego: en `boardgamegeek.com/boardgame/266192/wingspan` es `266192`.
 
-La versión que ves aquí se mantiene como el preset por defecto. Para crear tu propia colección sin perder esta base:
+Las descripciones de las categorías están en `data/categories.json`. Las columnas de la tabla se definen en `COLUMNS`, al inicio de `src/js/app.js`.
 
-1. Copia `data/collection-config.json` y úsalo como plantilla para cambiar el nombre de la colección, las columnas visibles, los labels y los filtros.
-2. Edita `data/games.json` para reemplazar o ampliar la lista de juegos.
-3. Edita `data/categories.json` para cambiar o ampliar las descripciones de categorías.
-4. Si abres `index.html` directamente, la aplicación seguirá funcionando porque el preset viene embebido dentro del archivo.
-5. Si sirves el proyecto por HTTP, también puede leer los archivos JSON externos como fuente editable.
+## 🔄 Actualización desde BoardGameGeek
 
-### Qué puedes cambiar sin romper el preset
+Cada lunes, GitHub Actions (`.github/workflows/update-bgg.yml`) consulta BoardGameGeek y actualiza `rank`, `complejidad` y `calificacion`. Si algo cambió, lo guarda en un commit a tu nombre y vuelve a publicar la página. Los demás campos no se tocan. Para un juego nuevo basta poner su `bgg_id` y dejar esos tres campos como `""` (la revisión los marcará hasta que corra la actualización).
 
-- Renombrar columnas en `data/collection-config.json`.
-- Ocultar o mostrar columnas mediante `defaultHiddenColumns`.
-- Cambiar las etiquetas de categorías en `categoryFields`.
-- Ajustar los campos numéricos usados por los filtros y colores.
+Para activarlo, una sola vez:
 
-### Qué conviene conservar
+1. Registra una aplicación no comercial en https://boardgamegeek.com/applications y espera a que la aprueben
+2. Crea un token para esa aplicación
+3. En GitHub, ve a **Settings → Secrets and variables → Actions** y agrega un secreto llamado `BGG_TOKEN` con el token. No lo pongas en ningún archivo del repositorio
+4. Para probarlo sin esperar al lunes: pestaña **Actions** → **Actualizar datos de BoardGameGeek** → **Run workflow**
 
-- Los campos base del juego (`juego`, `imagen`, `rank`, `complejidad`, `trata`, `calificacion`, `recomm_players`, `maxplayers`, `minplaytime`, `maxplaytime`, `minplayers`, `categoria`, `categoria2`, `categoria3`, `se_jugar`) mientras uses esta versión del tablero.
-- El nombre de archivo de `data/games.json`, `data/categories.json` y `data/collection-config.json` si quieres seguir usando el cargador actual sin cambios.
+Sin el secreto, el proceso termina sin hacer nada. Los horarios solo corren desde la rama principal. BoardGameGeek pide que las páginas públicas que usan su API muestren el logo "Powered by BGG" enlazado a su sitio; todavía falta agregarlo.
+
+## ✅ Revisar los datos
+
+Con Node 20 o más reciente, desde la carpeta del proyecto:
+
+```bash
+node scripts/check-data.js   # revisa games.json y categories.json
+node --test                  # pruebas de filtros, orden y revisión de datos
+```
+
+GitHub Actions corre ambos comandos en cada push (ver `.github/workflows/check.yml`). Un fallo aparece con una ✗ roja en GitHub, pero no detiene la publicación de la página.
+
+La revisión marca nombres repetidos o casi iguales, imágenes o `bgg_id` repetidos, rangos imposibles de jugadores o tiempo, valores mal escritos, categorías repetidas o sin descripción y expansiones sin juego base.
 
 ## 🎮 Categorías Disponibles
 

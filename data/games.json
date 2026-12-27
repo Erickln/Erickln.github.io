@@ -1,6 +1,7 @@
 [
     {
         "juego": "7 Wonders Duel",
+        "bgg_id": "173346",
         "imagen": "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__square@2x/img/18sI3DQbHoswa4j69WJROdLmsCE=/150x150/filters:strip_icc()/pic2576399.jpg",
         "rank": "21",
         "complejidad": "2.227",
@@ -18,6 +19,7 @@
     },
     {
         "juego": "Brass: Birmingham",
+        "bgg_id": "224517",
         "imagen": "https://cf.geekdo-images.com/x3zxjr-Vw5iU4yDPg70Jgw__square@2x/img/AP-frR3-R9xuL0dlW3nbE8ZH6ZM=/150x150/filters:strip_icc()/pic3490053.jpg",
         "rank": "1",
         "complejidad": "3.867",
@@ -35,6 +37,7 @@
     },
     {
         "juego": "Clank!: Catacombs",
+        "bgg_id": "365717",
         "imagen": "https://cf.geekdo-images.com/cCLn9Mvb7jRSaZzHeUXhoQ__square@2x/img/4JcXRC29QiWIsKCuCbVHr7t4Rjo=/150x150/filters:strip_icc()/pic6937913.jpg",
         "rank": "61",
         "complejidad": "2.502",
@@ -52,6 +55,7 @@
     },
     {
         "juego": "Jaipur",
+        "bgg_id": "54043",
         "imagen": "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__square@2x/img/c4iIaPCaWuhBlxFF5Ir7HbA18fY=/150x150/filters:strip_icc()/pic5100947.jpg",
         "rank": "199",
         "complejidad": "1.465",
@@ -69,6 +73,7 @@
     },
     {
         "juego": "Just One",
+        "bgg_id": "254640",
         "imagen": "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__square@2x/img/DyXuOGohHV4ZpGsTSpZOGhUjiXk=/150x150/filters:strip_icc()/pic8669313.png",
         "rank": "155",
         "complejidad": "1.036",
@@ -86,6 +91,7 @@
     },
     {
         "juego": "Scout",
+        "bgg_id": "291453",
         "imagen": "https://cf.geekdo-images.com/cf0xxkevbwTGF3VUZymKjg__square@2x/img/a0hdSMiM1kX52ucbpc8IYEJ2uIM=/150x150/filters:strip_icc()/pic6398727.png",
         "rank": "102",
         "complejidad": "1.379",
@@ -103,6 +109,7 @@
     },
     {
         "juego": "Slay the Spire: The Board Game",
+        "bgg_id": "338960",
         "imagen": "https://cf.geekdo-images.com/PQzVclEoOQ_wr4e1V86kxA__square@2x/img/vQpWHmmY0oNQ90qoA7N_3w0vZ4Y=/150x150/filters:strip_icc()/pic8157856.png",
         "rank": "28",
         "complejidad": "2.913",
@@ -120,6 +127,7 @@
     },
     {
         "juego": "Terraforming Mars",
+        "bgg_id": "167791",
         "imagen": "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__square@2x/img/yRsHnxheXXQYHKsQYRcIdAMy_L8=/150x150/filters:strip_icc()/pic3536616.jpg",
         "rank": "8",
         "complejidad": "3.266",
@@ -137,6 +145,7 @@
     },
     {
         "juego": "The Crew: Planets",
+        "bgg_id": "284083",
         "imagen": "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__square@2x/img/h4Jzqy5_oz3bVYF0qKgU_8M3rd8=/150x150/filters:strip_icc()/pic5687013.jpg",
         "rank": "88",
         "complejidad": "1.962",
@@ -154,10 +163,11 @@
     },
     {
         "juego": "The Quacks of Quedlinburg",
+        "bgg_id": "244521",
         "imagen": "https://cf.geekdo-images.com/pH5LgRL4mNRon-2NsSDb1Q__square@2x/img/aOdG7uW4wRSEwsHlm9BBivLPR7c=/150x150/filters:strip_icc()/pic6137509.png",
         "rank": "75",
         "complejidad": "1.942",
-        "trata": "Saca ingredientes de tu bolsa para tu poción, pero si apuestas demasiado pueds explotar tu caldero. Gestión de riesgo y emoción.",
+        "trata": "Saca ingredientes de tu bolsa para tu poción, pero si apuestas demasiado puedes explotar tu caldero. Gestión de riesgo y emoción.",
         "calificacion": "7.80574",
         "recomm_players": "4",
         "maxplayers": "4",
@@ -171,6 +181,7 @@
     },
     {
         "juego": "Wingspan",
+        "bgg_id": "266192",
         "imagen": "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__square@2x/img/CK0WxvlVV7xaJf7phgNy3JklBXY=/150x150/filters:strip_icc()/pic4458123.jpg",
         "rank": "38",
         "complejidad": "2.475",
@@ -188,6 +199,7 @@
     },
     {
         "juego": "Harmonies",
+        "bgg_id": "414317",
         "imagen": "https://cf.geekdo-images.com/A_XP2_VN3ugyqPhezowB_w__square@2x/img/QXoK0xyr1ySNF8iHX1Gq3t8FDb4=/150x150/filters:strip_icc()/pic8026369.png",
         "rank": "54",
         "complejidad": "2.080",
@@ -205,23 +217,25 @@
     },
     {
         "juego": "Dune: Imperium – Uprising",
+        "bgg_id": "397598",
         "imagen": "https://cf.geekdo-images.com/UVUkjMV_Q2paVUIUP30Vvw__square@2x/img/RtiFwvR-tHr93OXwocJCd2qULAU=/150x150/filters:strip_icc()/pic7664424.jpg",
-        "rank": "5",
-        "complejidad": "3.520",
-        "trata": "Secuela independiente de Dune: Imperium que añade gusanos de arena, espías y conflicto directo. Tensión constante en Arrakis.",
-        "calificacion": "8.701",
+        "rank": "4",
+        "complejidad": "3.54",
+        "trata": "Equilibra el poderío militar y la intriga política en Arrakis mediante construcción de mazos y colocación de trabajadores, sumando espías, contratos y gusanos de arena.",
+        "calificacion": "8.7",
         "recomm_players": "4",
         "maxplayers": "6",
-        "minplaytime": "60",
-        "maxplaytime": "160",
-        "minplayers": "1",
+        "minplaytime": "90",
+        "maxplaytime": "180",
+        "minplayers": "2",
         "categoria": "Estrategia",
         "categoria2": "Colocación de Decks",
-        "categoria3": "Draft",
-        "se_jugar": "No"
+        "categoria3": "Colocación de Fichas",
+        "se_jugar": "Sí"
     },
     {
         "juego": "BANG! The Dice Game",
+        "bgg_id": "143741",
         "imagen": "https://cf.geekdo-images.com/BLTFau1Ue-gjX6geQdYrjQ__square@2x/img/77vEf9C1aBdjXS_XrohtgVdp_9A=/150x150/filters:strip_icc()/pic2909713.jpg",
         "rank": "851",
         "complejidad": "1.280",
@@ -239,6 +253,7 @@
     },
     {
         "juego": "Binding of Isaac: Four Souls",
+        "bgg_id": "255664",
         "imagen": "https://cf.geekdo-images.com/_W2HUy9gZr0Xr603kGccTw__square@2x/img/qTeKkSGqykduJ7q7wvfsWUbxIck=/150x150/filters:strip_icc()/pic7407873.jpg",
         "rank": "2757",
         "complejidad": "2.750",
@@ -256,6 +271,7 @@
     },
     {
         "juego": "Camel Up (Second Edition)",
+        "bgg_id": "260605",
         "imagen": "https://cf.geekdo-images.com/qnR2V3YsW963_JaVznBjsw__square@2x/img/bXIX5x9DmjIl305GoPblsI4CBJ4=/150x150/filters:strip_icc()/pic8584959.jpg",
         "rank": "263",
         "complejidad": "1.507",
@@ -273,6 +289,7 @@
     },
     {
         "juego": "Carcassonne Plus 2017",
+        "bgg_id": "230914",
         "imagen": "https://cf.geekdo-images.com/TrWotolWZDtv2_wv3V1ooQ__square@2x/img/lRxQFVwCUKO4cfWqROSxVpyyaOQ=/150x150/filters:strip_icc()/pic3746547.jpg",
         "rank": "236",
         "complejidad": "1.956",
@@ -290,6 +307,7 @@
     },
     {
         "juego": "Century: Golem Edition",
+        "bgg_id": "232832",
         "imagen": "https://cf.geekdo-images.com/1bihoShOuqaCuZJXB3Q2gQ__square@2x/img/HRLLJMQdYY08VFU8nSJ1ot0dLfc=/150x150/filters:strip_icc()/pic3936124.jpg",
         "rank": "273",
         "complejidad": "1.716",
@@ -307,6 +325,7 @@
     },
     {
         "juego": "Coup",
+        "bgg_id": "131357",
         "imagen": "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__square@2x/img/iorohp6ykX6R0z3cHZFws1nN4QE=/150x150/filters:strip_icc()/pic2016054.jpg",
         "rank": "701",
         "complejidad": "1.411",
@@ -324,6 +343,7 @@
     },
     {
         "juego": "Don't Get Got!",
+        "bgg_id": "262547",
         "imagen": "https://cf.geekdo-images.com/03kajQYeuaJQP8VydWnOng__square@2x/img/y9t8XWJ14xkooUh_fSWVjO4wEuA=/150x150/filters:strip_icc()/pic4346773.jpg",
         "rank": "2379",
         "complejidad": "1.079",
@@ -341,6 +361,7 @@
     },
     {
         "juego": "Exploding Kittens",
+        "bgg_id": "256804",
         "imagen": "https://cf.geekdo-images.com/9nigz-uMeFNk0xs8EhWFMQ__square@2x/img/UaER5Nkiruonri1quoBsPG5S5aE=/150x150/filters:strip_icc()/pic4372702.jpg",
         "rank": "2220",
         "complejidad": "1.067",
@@ -358,6 +379,7 @@
     },
     {
         "juego": "Fake Artist Goes to New York",
+        "bgg_id": "135779",
         "imagen": "https://cf.geekdo-images.com/5Q5YHxJeVp6PAhfv5Ct0-g__square@2x/img/yoaQGfed_IEy4qLsAbtjqlZEJhE=/150x150/filters:strip_icc()/pic3678404.png",
         "rank": "738",
         "complejidad": "1.097",
@@ -375,6 +397,7 @@
     },
     {
         "juego": "Hanabi",
+        "bgg_id": "98778",
         "imagen": "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__square@2x/img/qJyqQ2QOfNAuTBkvOZRAcbnQkLk=/150x150/filters:strip_icc()/pic2007286.jpg",
         "rank": "583",
         "complejidad": "1.692",
@@ -387,11 +410,12 @@
         "minplayers": "2",
         "categoria": "Juego de Cartas",
         "categoria2": "Estrategia",
-        "categoria3": "Juego de Cartas",
+        "categoria3": "Cooperativo",
         "se_jugar": "Sí"
     },
     {
         "juego": "Here to Slay",
+        "bgg_id": "299252",
         "imagen": "https://cf.geekdo-images.com/ozUv3be9fcf28tJk30bNow__square@2x/img/l9db62jJv4NUTPxo3TxBwXXnM4g=/150x150/filters:strip_icc()/pic5181432.jpg",
         "rank": "1493",
         "complejidad": "1.685",
@@ -409,6 +433,7 @@
     },
     {
         "juego": "Illusion",
+        "bgg_id": "244995",
         "imagen": "https://cf.geekdo-images.com/jcFaI9hr6iXwpwCZT-ifHA__square@2x/img/wQU1G7b8umlPoAz6_vuUQuUvQ4M=/150x150/filters:strip_icc()/pic3979771.png",
         "rank": "1689",
         "complejidad": "1.045",
@@ -426,6 +451,7 @@
     },
     {
         "juego": "Love Letter Classic",
+        "bgg_id": "277085",
         "imagen": "https://cf.geekdo-images.com/-ZtsuRUlLrCcxMDsWC445A__square@2x/img/wAKBqTuzgBde8KiAWJkQ7c0ZfBY=/150x150/filters:strip_icc()/pic8828682.jpg",
         "rank": "329",
         "complejidad": "1.114",
@@ -443,6 +469,7 @@
     },
     {
         "juego": "Poker",
+        "bgg_id": "1115",
         "imagen": "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__square@2x/img/-Qrgb5xdUwx1JTsKJfgFyJqCjTE=/150x150/filters:strip_icc()/pic186610.jpg",
         "rank": "1401",
         "complejidad": "2.434",
@@ -460,6 +487,7 @@
     },
     {
         "juego": "Santorini",
+        "bgg_id": "194655",
         "imagen": "https://cf.geekdo-images.com/665Ply7Ho1WVf1v1iZlWeg__square@2x/img/1942wlcJzFw8KMKXh4Af_rnknWE=/150x150/filters:strip_icc()/pic3283110.png",
         "rank": "299",
         "complejidad": "1.723",
@@ -477,6 +505,7 @@
     },
     {
         "juego": "Sea Salt & Paper",
+        "bgg_id": "367220",
         "imagen": "https://cf.geekdo-images.com/CIh_rXKoRw9z8K0PJxT8nQ__square@2x/img/1SqcyWH4W4qgZxYow0j4fCXO4GQ=/150x150/filters:strip_icc()/pic6973911.jpg",
         "rank": "272",
         "complejidad": "1.479",
@@ -494,6 +523,7 @@
     },
     {
         "juego": "Sushi Go Party!",
+        "bgg_id": "192291",
         "imagen": "https://cf.geekdo-images.com/jvYmb5EFnoXyiCB68gbybg__square@2x/img/tKKJl_ycc0bKFNxyPZs-bmO_IRE=/150x150/filters:strip_icc()/pic3031286.jpg",
         "rank": "279",
         "complejidad": "1.316",
@@ -511,6 +541,7 @@
     },
     {
         "juego": "Terraforming Mars: Colonies",
+        "bgg_id": "255681",
         "imagen": "https://cf.geekdo-images.com/OyCyHETRL-RzzYKlF8jshA__square@2x/img/y4-EtNgrA0cpxon3D_QZF3iPwFY=/150x150/filters:strip_icc()/pic4193099.jpg",
         "rank": "N/A",
         "complejidad": "2.990",
@@ -524,10 +555,12 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "Terraforming Mars: Prelude",
+        "bgg_id": "247030",
         "imagen": "https://cf.geekdo-images.com/2qrpbgsKEcvu5RLXpb6fgw__square@2x/img/V0ecQPPz4feezduNsWXj2npNyAQ=/150x150/filters:strip_icc()/pic4137234.jpg",
         "rank": "N/A",
         "complejidad": "2.544",
@@ -541,10 +574,12 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "Terraforming Mars: Venus Next",
+        "bgg_id": "231965",
         "imagen": "https://cf.geekdo-images.com/XuQN5HlG2bLbQu3AlQQgbQ__square@2x/img/SnjC4DmXTm26AJbgPGdjSCJI1hc=/150x150/filters:strip_icc()/pic3767139.jpg",
         "rank": "N/A",
         "complejidad": "2.855",
@@ -558,10 +593,12 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "That's Not a Hat",
+        "bgg_id": "375651",
         "imagen": "https://cf.geekdo-images.com/y_8E6IhpFg5z-_9KHdQYYQ__square@2x/img/STvKWgkzSpPOLJDcPvGgIVb0hF8=/150x150/filters:strip_icc()/pic7386321.jpg",
         "rank": "1153",
         "complejidad": "1.059",
@@ -579,6 +616,7 @@
     },
     {
         "juego": "The Mind",
+        "bgg_id": "244992",
         "imagen": "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__square@2x/img/kwvmi_9kE-YSurdoClplaRx2Aac=/150x150/filters:strip_icc()/pic3979766.png",
         "rank": "1062",
         "complejidad": "1.075",
@@ -596,6 +634,7 @@
     },
     {
         "juego": "Ultimate Werewolf",
+        "bgg_id": "38159",
         "imagen": "https://cf.geekdo-images.com/dncdxD1g4dxMh9e8oKlzbg__square@2x/img/sjunSmSxlO8okxMja7nwfTwQRrU=/150x150/filters:strip_icc()/pic1878492.png",
         "rank": "N/A",
         "complejidad": "1.511",
@@ -613,6 +652,7 @@
     },
     {
         "juego": "Ultimate Werewolf: Artifacts",
+        "bgg_id": "102745",
         "imagen": "https://cf.geekdo-images.com/zQZ7oaiVND67tN29Cyj2eg__square@2x/img/SQ4njcNZAdeNYU_9pYmZsPLjSZ8=/150x150/filters:strip_icc()/pic2060080.png",
         "rank": "N/A",
         "complejidad": "1.400",
@@ -626,10 +666,12 @@
         "categoria": "Fiesta",
         "categoria2": "Deducción Social",
         "categoria3": "Faroleo",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Ultimate Werewolf"
     },
     {
         "juego": "Virus!",
+        "bgg_id": "180020",
         "imagen": "https://cf.geekdo-images.com/7Xx4ipXV4lf0Q9mWwitf2w__square@2x/img/HYWMpkoP5c17AR_7ZnAYd4-TNGc=/150x150/filters:strip_icc()/pic6008974.jpg",
         "rank": "1845",
         "complejidad": "1.057",
@@ -648,6 +690,7 @@
     ,
     {
         "juego": "Space Base",
+        "bgg_id": "242302",
         "imagen": "https://cf.geekdo-images.com/MHhQxXVjiaa6C-04nGiIWw__square@2x/img/Igac3TwjsIF5dNV_iVUpaoBKISM=/150x150/filters:strip_icc()/pic6640638.jpg",
         "rank": "220",
         "complejidad": "2.129",
@@ -665,6 +708,7 @@
     },
     {
         "juego": "The Crew: Mission Deep Sea",
+        "bgg_id": "324856",
         "imagen": "https://cf.geekdo-images.com/VuBqZ1sMaDAVVHF_OEJP4g__square@2x/img/rLREPDJegnVrQC_3_5Y-N53TJSk=/150x150/filters:strip_icc()/pic5988903.jpg",
         "rank": "44",
         "complejidad": "2.049",
@@ -682,6 +726,7 @@
     },
     {
         "juego": "The Red Cathedral",
+        "bgg_id": "227224",
         "imagen": "https://cf.geekdo-images.com/-PuiCnbxlBzMSjnUegp9AQ__square@2x/img/skw8UW5ngkEzti-N9a7KyX8jrHU=/150x150/filters:strip_icc()/pic5556025.jpg",
         "rank": "216",
         "complejidad": "2.815",
@@ -699,6 +744,7 @@
     },
     {
         "juego": "Throw Throw Burrito",
+        "bgg_id": "274533",
         "imagen": "https://cf.geekdo-images.com/5ClVKrQcLkzRdBGiEfjevQ__square@2x/img/eWImQdV-SnDJyzG_o8kYPhfqoZg=/150x150/filters:strip_icc()/pic7073068.jpg",
         "rank": "3692",
         "complejidad": "1.104",
@@ -716,6 +762,7 @@
     },
     {
         "juego": "Virus! 2 Evolution",
+        "bgg_id": "266667",
         "imagen": "https://cf.geekdo-images.com/4EiAemAumbUpbnfZpd_YWw__square@2x/img/qZOktnx9I5YdVy53aFCLTUwWEBg=/150x150/filters:strip_icc()/pic7281385.jpg",
         "rank": "N/A",
         "complejidad": "1.346",
@@ -729,7 +776,8 @@
         "categoria": "Gestión de Mano",
         "categoria2": "Draft",
         "categoria3": "Take That (Ataque)",
-        "se_jugar": "No"
+        "se_jugar": "No",
+        "expansion_de": "Virus!"
     }
 
 ]

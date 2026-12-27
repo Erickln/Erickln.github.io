@@ -2,42 +2,31 @@ let games = [];
 let filteredGames = [];
 let currentSort = { field: null, ascending: true };
 let categoryDescriptions = {};
-let collectionConfig = null;
 
-const defaultCollectionConfig = {
-    collectionName: 'Colección de Juegos de Mesa',
-    defaultHiddenColumns: [6],
-    categoryFields: [
-        { field: 'categoria', label: 'Cat. Principal' },
-        { field: 'categoria2', label: 'Cat. Secundaria' },
-        { field: 'categoria3', label: 'Cat. Terciaria' }
-    ],
-    columns: [
-        { col: 0, field: '__index', label: '#', type: 'index', visible: true, freezeLabel: '#' },
-        { col: 1, field: 'imagen', label: 'Imagen', type: 'image', visible: true, freezeLabel: 'Imagen' },
-        { col: 2, field: 'juego', label: 'Juego', type: 'text', visible: true, freezeLabel: 'Juego', sortableField: 'juego' },
-        { col: 3, field: 'rank', label: 'Rank', type: 'number', visible: true, freezeLabel: 'Rank', sortableField: 'rank' },
-        { col: 4, field: 'complejidad', label: 'Complejidad', type: 'number', visible: true, freezeLabel: 'Complejidad', sortableField: 'complejidad' },
-        { col: 5, field: 'trata', label: '¿De qué trata?', type: 'text', visible: true, freezeLabel: '¿De qué trata?', sortableField: 'trata' },
-        { col: 6, field: 'calificacion', label: 'Calificación', type: 'number', visible: false, freezeLabel: 'Calificación', sortableField: 'calificacion' },
-        { col: 7, field: 'recomm_players', label: 'Recomm Players', type: 'number', visible: true, freezeLabel: 'Recomm Players', sortableField: 'recomm_players' },
-        { col: 8, field: 'maxplayers', label: 'Max Players', type: 'number', visible: true, freezeLabel: 'Max Players', sortableField: 'maxplayers' },
-        { col: 9, field: 'minplaytime', label: 'Min Playtime', type: 'number', visible: true, freezeLabel: 'Min Playtime', sortableField: 'minplaytime' },
-        { col: 10, field: 'maxplaytime', label: 'Max Playtime', type: 'number', visible: true, freezeLabel: 'Max Playtime', sortableField: 'maxplaytime' },
-        { col: 11, field: 'minplayers', label: 'Min Players', type: 'number', visible: true, freezeLabel: 'Min Players', sortableField: 'minplayers' },
-        { col: 12, field: 'categoria', label: 'Cat. Principal', type: 'category', visible: true, freezeLabel: 'Cat. Principal', sortableField: 'categoria' },
-        { col: 13, field: 'categoria2', label: 'Cat. Secundaria', type: 'category', visible: true, freezeLabel: 'Cat. Secundaria', sortableField: 'categoria2' },
-        { col: 14, field: 'categoria3', label: 'Cat. Terciaria', type: 'category', visible: true, freezeLabel: 'Cat. Terciaria', sortableField: 'categoria3' },
-        { col: 15, field: 'se_jugar', label: 'Sé jugarlo', type: 'status', visible: true, freezeLabel: 'Sé jugarlo', sortableField: 'se_jugar' }
-    ],
-    filters: [
-        { inputId: 'filter-rank', sliderId: 'slider-rank', operatorId: 'filter-rank-op', field: 'rank', type: 'number' },
-        { inputId: 'filter-complejidad', sliderId: 'slider-complejidad', operatorId: 'filter-complejidad-op', field: 'complejidad', type: 'number', minOverride: 1.0 },
-        { inputId: 'filter-minplayers', sliderId: 'slider-minplayers', operatorId: 'filter-minplayers-op', field: 'minplayers', type: 'number' },
-        { inputId: 'filter-maxplayers', sliderId: 'slider-maxplayers', operatorId: 'filter-maxplayers-op', field: 'maxplayers', type: 'number' },
-        { inputId: 'filter-maxplaytime', sliderId: 'slider-maxplaytime', operatorId: 'filter-maxplaytime-op', field: 'maxplaytime', type: 'number' }
-    ]
-};
+// Columnas de la tabla, en orden. De aquí salen los encabezados y los menús.
+const COLUMNS = [
+    { field: '__index', label: '#' },
+    { field: 'imagen', label: 'Imagen' },
+    { field: 'juego', label: 'Juego', sortable: true },
+    { field: 'rank', label: 'Ranking', sortable: true, numeric: true },
+    { field: 'complejidad', label: 'Complejidad', sortable: true, numeric: true },
+    { field: 'trata', label: '¿De qué trata?', sortable: true, wide: true },
+    { field: 'calificacion', label: 'Calificación', sortable: true, numeric: true, hidden: true },
+    { field: 'recomm_players', label: 'Jugadores ideal', sortable: true, numeric: true },
+    { field: 'maxplayers', label: 'Máx. jugadores', sortable: true, numeric: true },
+    { field: 'minplaytime', label: 'Tiempo mín.', sortable: true, numeric: true },
+    { field: 'maxplaytime', label: 'Tiempo máx.', sortable: true, numeric: true },
+    { field: 'minplayers', label: 'Mín. jugadores', sortable: true, numeric: true },
+    { field: 'categoria', label: 'Cat. Principal', sortable: true, category: true },
+    { field: 'categoria2', label: 'Cat. Secundaria', sortable: true, category: true },
+    { field: 'categoria3', label: 'Cat. Terciaria', sortable: true, category: true },
+    { field: 'se_jugar', label: 'Sé jugarlo', sortable: true }
+];
+const NUMERIC_FIELDS = COLUMNS.filter(column => column.numeric).map(column => column.field);
+const CATEGORY_FIELDS = COLUMNS.filter(column => column.category).map(column => column.field);
+const FREEZABLE_COLUMNS = 7; // El menú de congelar llega hasta "Calificación"
+// Campos visibles en las tarjetas, por los que se puede ordenar en teléfonos
+const CARD_SORT_FIELDS = ['juego', 'rank', 'complejidad', 'minplayers', 'maxplayers', 'minplaytime', 'maxplaytime', 'se_jugar'];
 
 // Colores para categorías (se asignan dinámicamente)
 const categoryColors = {};
@@ -65,42 +54,7 @@ function getSeJugarColor(value) {
     const normalized = value.toLowerCase().trim();
     if (normalized === 'sí' || normalized === 'si') return '#1b5e20'; // Verde oscuro - Sí
     if (normalized === 'no') return '#b71c1c'; // Rojo oscuro - No
-    return '#e65100'; // Naranja oscuro - Otro valor
-}
-
-function cloneDefaultCollectionConfig() {
-    return JSON.parse(JSON.stringify(defaultCollectionConfig));
-}
-
-function getActiveCollectionConfig() {
-    return collectionConfig || defaultCollectionConfig;
-}
-
-function getCategoryFields() {
-    return getActiveCollectionConfig().categoryFields || defaultCollectionConfig.categoryFields;
-}
-
-function getColumnConfigs() {
-    return getActiveCollectionConfig().columns || defaultCollectionConfig.columns;
-}
-
-function getColumnConfigByIndex(colIndex) {
-    return getColumnConfigs().find(column => column.col === colIndex) || null;
-}
-
-function getNumericFields() {
-    return getColumnConfigs()
-        .filter(column => column.type === 'number' && column.field)
-        .map(column => column.field);
-}
-
-function getFilterConfigs() {
-    return getActiveCollectionConfig().filters || defaultCollectionConfig.filters;
-}
-
-function getConfigFieldLabel(fieldName, fallbackLabel = fieldName) {
-    const column = getColumnConfigs().find(columnConfig => columnConfig.field === fieldName);
-    return column?.label || fallbackLabel;
+    return '#bf360c'; // Naranja oscuro - Otro valor
 }
 
 // Calcular percentiles para ignorar valores atípicos
@@ -135,7 +89,7 @@ function getGradientColor(value, min, max, invertir = false, mid = null) {
     
     // Colores: verde (#1b5e20), amarillo oscuro (#b8860b - DarkGoldenrod), rojo (#b71c1c)
     const verde = { r: 27, g: 94, b: 32 };
-    const amarillo = { r: 184, g: 134, b: 11 };
+    const amarillo = { r: 150, g: 108, b: 8 };
     const rojo = { r: 183, g: 28, b: 28 };
     
     if (invertir) {
@@ -184,10 +138,10 @@ function getGradientColor(value, min, max, invertir = false, mid = null) {
 // Calcular rangos para las columnas numéricas
 function calculateColorRanges() {
     const ranges = {};
-    const numericFields = getNumericFields();
+    const valuesOf = field => games.map(g => parseFloat(g[field])).filter(v => !isNaN(v));
     
     // Rank (menor es mejor - invertir)
-    const ranks = numericFields.includes('rank') ? games.map(g => parseFloat(g.rank)).filter(v => !isNaN(v)) : [];
+    const ranks = valuesOf('rank');
     ranges.rank = calculatePercentiles(ranks);
     ranges.rank.invertir = true;
     
@@ -195,7 +149,7 @@ function calculateColorRanges() {
     ranges.complejidad = { min: 1, mid: 2.5, max: 5, invertir: true };
     
     // Calificación (mayor es mejor)
-    const calificaciones = numericFields.includes('calificacion') ? games.map(g => parseFloat(g.calificacion)).filter(v => !isNaN(v)) : [];
+    const calificaciones = valuesOf('calificacion');
     ranges.calificacion = calculatePercentiles(calificaciones);
     ranges.calificacion.invertir = false;
     
@@ -206,12 +160,12 @@ function calculateColorRanges() {
     ranges.maxplayers = { min: 1, mid: 5, max: 10, invertir: false };
     
     // Min playtime (menor = más rápido = verde)
-    const minPlaytimes = numericFields.includes('minplaytime') ? games.map(g => parseFloat(g.minplaytime)).filter(v => !isNaN(v)) : [];
+    const minPlaytimes = valuesOf('minplaytime');
     ranges.minplaytime = calculatePercentiles(minPlaytimes);
     ranges.minplaytime.invertir = true;
     
     // Max playtime (menor = más rápido = verde)
-    const maxPlaytimes = numericFields.includes('maxplaytime') ? games.map(g => parseFloat(g.maxplaytime)).filter(v => !isNaN(v)) : [];
+    const maxPlaytimes = valuesOf('maxplaytime');
     ranges.maxplaytime = calculatePercentiles(maxPlaytimes);
     ranges.maxplaytime.invertir = true;
     
@@ -223,12 +177,144 @@ function calculateColorRanges() {
 
 let colorRanges = null;
 
-// Renderizar la tabla
+// Color de fondo de una celda, según su columna
+function getCellColor(game, column) {
+    const range = colorRanges[column.field];
+    if (range) return getGradientColor(game[column.field], range.min, range.max, range.invertir, range.mid);
+    if (column.category) return getCategoryColor(game[column.field]);
+    if (column.field === 'se_jugar') return getSeJugarColor(game.se_jugar);
+    return '';
+}
+
+// Categoría como texto, o el GIF para GAMBLING
+function formatCategory(category) {
+    if (category === 'GAMBLING') {
+        return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAS/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif" width="120" height="90" loading="lazy">';
+    }
+    return category || '';
+}
+
+function formatComplexity(value) {
+    return isNaN(parseFloat(value)) ? value : parseFloat(value).toFixed(1);
+}
+
+// Marca los juegos cuyo número recomendado coincide con el elegido
+function formatIdealBadge(game) {
+    const players = getSelectedPlayers();
+    if (players === null || parseFloat(game.recomm_players) !== players) return '';
+    return `<span class="ideal-badge">★ Ideal para ${players}</span>`;
+}
+
+function formatExpansionBadge(game) {
+    return game.expansion_de ? `<span class="expansion-badge">Expansión de ${game.expansion_de}</span>` : '';
+}
+
+function formatCell(game, column, index) {
+    if (column.category) {
+        const category = game[column.field];
+        return category ? `<button type="button" class="cell-button">${formatCategory(category)}</button>` : '';
+    }
+    switch (column.field) {
+        case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
+        case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail" loading="lazy">`;
+        case 'juego': return `<a href="${bggUrl(game)}" class="bgg-link" title="Ver en BoardGameGeek" target="_blank" rel="noopener"><strong style="font-size: 1.2em">${game.juego}</strong></a>${formatExpansionBadge(game)}${formatIdealBadge(game)}`;
+        case 'complejidad': return formatComplexity(game.complejidad);
+        default: return game[column.field];
+    }
+}
+
+function formatRange(min, max) {
+    return min === max ? `${min}` : `${min}–${max}`;
+}
+
+function formatStatus(value) {
+    const normalized = normalizeText(value);
+    if (normalized === 'si') return 'Sé jugarlo';
+    if (normalized === 'no') return 'No sé jugarlo';
+    return value || '';
+}
+
+// Página del juego en BoardGameGeek; sin "bgg_id", una búsqueda por nombre
+function bggUrl(game) {
+    return Number(game.bgg_id) > 0
+        ? `https://boardgamegeek.com/boardgame/${game.bgg_id}`
+        : `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(game.juego)}`;
+}
+
+function formatLinks(game) {
+    const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`como jugar ${game.juego}`)}`;
+    return `
+        <div class="card-links">
+            <a href="${video}" target="_blank" rel="noopener">▶ Cómo se juega</a>
+            <a href="${bggUrl(game)}" target="_blank" rel="noopener">Ver en BoardGameGeek</a>
+        </div>
+    `;
+}
+
+function formatCard(game) {
+    const time = formatRange(game.minplaytime, game.maxplaytime);
+    const complexity = getCellColor(game, { field: 'complejidad' });
+    const categories = CATEGORY_FIELDS
+        .map(field => game[field])
+        .filter(Boolean)
+        .map(category => `<button type="button" class="card-category" data-category="${category}" style="background-color: ${getCategoryColor(category)}">${formatCategory(category)}</button>`)
+        .join('');
+    
+    return `
+        <details class="card">
+            <summary>
+                <img src="${game.imagen}" alt="" class="card-image" loading="lazy">
+                <div class="card-info">
+                    <strong class="card-title">${game.juego}</strong>
+                    ${formatExpansionBadge(game)}
+                    ${formatIdealBadge(game)}
+                    <span class="card-facts">
+                        <span>👥 ${formatRange(game.minplayers, game.maxplayers)}</span>
+                        <span>⏱️ ${time}${time === 'N/A' ? '' : ' min'}</span>
+                    </span>
+                    <span class="card-facts">
+                        <span class="card-chip" style="border-color: ${complexity}">${difficultyLabel(game.complejidad)} · ${formatComplexity(game.complejidad)}</span>
+                        <span class="card-chip" style="border-color: ${getSeJugarColor(game.se_jugar)}; background-color: ${getSeJugarColor(game.se_jugar)}">${formatStatus(game.se_jugar)}</span>
+                    </span>
+                </div>
+            </summary>
+            <div class="card-details">
+                <p>${game.trata}</p>
+                <div class="card-categories">${categories}</div>
+                <p>Ranking en BoardGameGeek: ${game.rank}</p>
+                ${formatLinks(game)}
+            </div>
+        </details>
+    `;
+}
+
+// Renderizar las tarjetas (vista de teléfono)
+function renderCards() {
+    document.getElementById('games-cards').innerHTML = filteredGames.map(formatCard).join('');
+}
+
+// Sin filtros resume la colección; con filtros dice cuántos coinciden
+function updateResultsCount() {
+    const element = document.getElementById('results-count');
+    if (filteredGames.length !== games.length) {
+        element.textContent = `Mostrando ${filteredGames.length} de ${games.length}`;
+        return;
+    }
+    const baseGames = playableAlone(games).length;
+    const expansions = games.length - baseGames;
+    const toLearn = games.filter(game => normalizeText(game.se_jugar) === 'no').length;
+    element.textContent = `${baseGames} juegos y ${expansions} expansiones · ${toLearn} por aprender`;
+}
+
+// Renderizar la tabla y las tarjetas
 function renderTable() {
     const tbody = document.getElementById('games-tbody');
     const noResults = document.getElementById('no-results');
     
     tbody.innerHTML = '';
+    renderCards();
+    updateResultsCount();
+    document.getElementById('btn-random').disabled = playableAlone(filteredGames).length === 0;
     
     if (filteredGames.length === 0) {
         noResults.style.display = 'block';
@@ -240,53 +326,12 @@ function renderTable() {
     filteredGames.forEach((game, index) => {
         const row = document.createElement('tr');
         
-        // Calcular colores para cada columna numérica
-        const rankColor = getGradientColor(game.rank, colorRanges.rank.min, colorRanges.rank.max, colorRanges.rank.invertir, colorRanges.rank.mid);
-        const complejidadColor = getGradientColor(game.complejidad, colorRanges.complejidad.min, colorRanges.complejidad.max, colorRanges.complejidad.invertir, colorRanges.complejidad.mid);
-        const calificacionColor = getGradientColor(game.calificacion, colorRanges.calificacion.min, colorRanges.calificacion.max, colorRanges.calificacion.invertir, colorRanges.calificacion.mid);
-        const recommColor = getGradientColor(game.recomm_players, colorRanges.recomm_players.min, colorRanges.recomm_players.max, colorRanges.recomm_players.invertir, colorRanges.recomm_players.mid);
-        const maxPlayersColor = getGradientColor(game.maxplayers, colorRanges.maxplayers.min, colorRanges.maxplayers.max, colorRanges.maxplayers.invertir, colorRanges.maxplayers.mid);
-        const minPlaytimeColor = getGradientColor(game.minplaytime, colorRanges.minplaytime.min, colorRanges.minplaytime.max, colorRanges.minplaytime.invertir, colorRanges.minplaytime.mid);
-        const maxPlaytimeColor = getGradientColor(game.maxplaytime, colorRanges.maxplaytime.min, colorRanges.maxplaytime.max, colorRanges.maxplaytime.invertir, colorRanges.maxplaytime.mid);
-        const minPlayersColor = getGradientColor(game.minplayers, colorRanges.minplayers.min, colorRanges.minplayers.max, colorRanges.minplayers.invertir, colorRanges.minplayers.mid);
-        
-        // Colores para categorías
-        const cat1Color = getCategoryColor(game.categoria);
-        const cat2Color = getCategoryColor(game.categoria2);
-        const cat3Color = getCategoryColor(game.categoria3);
-        
-        // Color para "Sé jugarlo"
-        const seJugarColor = getSeJugarColor(game.se_jugar);
-        
-        // Formatear complejidad a 1 decimal
-        const complejidadFormatted = isNaN(parseFloat(game.complejidad)) ? game.complejidad : parseFloat(game.complejidad).toFixed(1);
-        
-        // Función para mostrar categoría o GIF de GAMBLING
-        const formatCategory = (cat) => {
-            if (cat === 'GAMBLING') {
-                return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAM/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif">';
-            }
-            return cat || '';
-        };
-        
-        row.innerHTML = `
-            <td data-col="0"><strong style="font-size: 1.6em">${index + 1}</strong></td>
-            <td data-col="1"><img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail"></td>
-            <td data-col="2"><strong style="font-size: 1.2em">${game.juego}</strong></td>
-            <td data-col="3" style="background-color: ${rankColor}">${game.rank}</td>
-            <td data-col="4" style="background-color: ${complejidadColor}">${complejidadFormatted}</td>
-            <td data-col="5">${game.trata}</td>
-            <td data-col="6" style="background-color: ${calificacionColor}">${game.calificacion}</td>
-            <td data-col="7" style="background-color: ${recommColor}">${game.recomm_players}</td>
-            <td data-col="8" style="background-color: ${maxPlayersColor}">${game.maxplayers}</td>
-            <td data-col="9" style="background-color: ${minPlaytimeColor}">${game.minplaytime}</td>
-            <td data-col="10" style="background-color: ${maxPlaytimeColor}">${game.maxplaytime}</td>
-            <td data-col="11" style="background-color: ${minPlayersColor}">${game.minplayers}</td>
-            <td data-col="12" data-category="${game.categoria}" style="background-color: ${cat1Color}">${formatCategory(game.categoria)}</td>
-            <td data-col="13" data-category="${game.categoria2}" style="background-color: ${cat2Color}">${formatCategory(game.categoria2)}</td>
-            <td data-col="14" data-category="${game.categoria3}" style="background-color: ${cat3Color}">${formatCategory(game.categoria3)}</td>
-            <td data-col="15" style="background-color: ${seJugarColor}">${game.se_jugar}</td>
-        `;
+        row.innerHTML = COLUMNS.map((column, col) => {
+            const color = getCellColor(game, column);
+            const style = color ? ` style="background-color: ${color}; color: #fff"` : '';
+            const category = column.category ? ` data-category="${game[column.field]}"` : '';
+            return `<td data-col="${col}"${category}${style}>${formatCell(game, column, index)}</td>`;
+        }).join('');
         tbody.appendChild(row);
     });
     
@@ -295,7 +340,7 @@ function renderTable() {
     applyFrozenColumns();
 }
 
-// Ordenar tabla
+// Clic en un encabezado: elegir la columna o invertir la dirección
 function sortTable(field) {
     if (currentSort.field === field) {
         currentSort.ascending = !currentSort.ascending;
@@ -304,250 +349,160 @@ function sortTable(field) {
         currentSort.ascending = true;
     }
     
-    const isNumeric = getNumericFields().includes(field);
-    
-    filteredGames.sort((a, b) => {
-        let valA = a[field];
-        let valB = b[field];
-        
-        // N/A siempre al final
-        const aIsNA = valA === 'N/A' || valA === '' || valA === null || valA === undefined;
-        const bIsNA = valB === 'N/A' || valB === '' || valB === null || valB === undefined;
-        
-        if (aIsNA && bIsNA) return 0;
-        if (aIsNA) return 1;  // A va al final
-        if (bIsNA) return -1; // B va al final
-        
-        if (isNumeric) {
-            valA = parseFloat(valA);
-            valB = parseFloat(valB);
-            // Si después de parsear es NaN, tratar como N/A
-            if (isNaN(valA)) return 1;
-            if (isNaN(valB)) return -1;
-        } else {
-            valA = (valA || '').toLowerCase();
-            valB = (valB || '').toLowerCase();
-        }
-        
-        if (valA < valB) return currentSort.ascending ? -1 : 1;
-        if (valA > valB) return currentSort.ascending ? 1 : -1;
-        return 0;
-    });
-    
+    sortFilteredGames();
     updateSortIndicators(field);
     renderTable();
 }
 
+// Aplicar el orden actual sin cambiarlo
+function sortFilteredGames() {
+    const { field, ascending } = currentSort;
+    if (!field) return;
+    sortGames(filteredGames, field, { ascending, numeric: NUMERIC_FIELDS.includes(field) });
+}
+
 // Actualizar indicadores de ordenamiento
 function updateSortIndicators(activeField) {
+    document.getElementById('sort-field').value = activeField;
+    const direction = document.getElementById('sort-direction');
+    direction.textContent = currentSort.ascending ? '↑' : '↓';
+    direction.setAttribute('aria-label', currentSort.ascending ? 'Orden ascendente' : 'Orden descendente');
+    
     document.querySelectorAll('.sortable').forEach(th => {
-        const field = th.dataset.sort;
-        const baseName = th.textContent.replace(/ [↕↑↓]$/, '');
-        if (field === activeField) {
-            th.textContent = baseName + (currentSort.ascending ? ' ↑' : ' ↓');
+        const button = th.querySelector('button');
+        const baseName = button.textContent.replace(/ [↕↑↓]$/, '');
+        if (th.dataset.sort === activeField) {
+            button.textContent = baseName + (currentSort.ascending ? ' ↑' : ' ↓');
+            th.setAttribute('aria-sort', currentSort.ascending ? 'ascending' : 'descending');
         } else {
-            th.textContent = baseName + ' ↕';
+            button.textContent = baseName + ' ↕';
+            th.removeAttribute('aria-sort');
         }
     });
 }
 
-// Función para comparar valores numéricos según operador
-function compareValues(gameValue, filterValue, operator) {
-    if (filterValue === '') return true;
-    const numFilter = parseFloat(filterValue);
-    if (isNaN(numFilter)) return true;
-    
-    const numGame = parseFloat(gameValue);
-    // Si el valor del juego no es numérico (N/A, etc.), mostrarlo igual
-    if (isNaN(numGame)) return true;
-    
-    switch (operator) {
-        case '>=': return numGame >= numFilter;
-        case '<=': return numGame <= numFilter;
-        case '=': return numGame === numFilter;
-        default: return true;
-    }
+// Número de jugadores elegido, o null si no se ha elegido
+function getSelectedPlayers() {
+    const players = parseFloat(document.getElementById('filter-players').value);
+    return isNaN(players) ? null : players;
+}
+
+// El botón "Más filtros" indica cuántos filtros ocultos están en uso
+function updateExtraFiltersButton() {
+    const button = document.getElementById('toggle-extra-filters');
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    const active = Array.from(document.querySelectorAll('.filter-extra .filter-input'))
+        .filter(input => input.value !== '').length;
+    const count = active ? ` (${active})` : '';
+    button.textContent = `${expanded ? 'Menos' : 'Más'} filtros${count} ${expanded ? '▴' : '▾'}`;
 }
 
 // Aplicar filtros
 function applyFilters() {
-    const categoryFields = getCategoryFields().map(categoryField => categoryField.field);
+    const value = id => document.getElementById(id).value;
+    const operator = id => document.getElementById(id).dataset.value;
     const filters = {
-        rank: document.getElementById('filter-rank').value,
-        rankOp: document.getElementById('filter-rank-op').dataset.value,
-        complejidad: document.getElementById('filter-complejidad').value,
-        complejidadOp: document.getElementById('filter-complejidad-op').dataset.value,
-        minplayers: document.getElementById('filter-minplayers').value,
-        minplayersOp: document.getElementById('filter-minplayers-op').dataset.value,
-        maxplayers: document.getElementById('filter-maxplayers').value,
-        maxplayersOp: document.getElementById('filter-maxplayers-op').dataset.value,
-        maxplaytime: document.getElementById('filter-maxplaytime').value,
-        maxplaytimeOp: document.getElementById('filter-maxplaytime-op').dataset.value,
-        categoria: document.getElementById('filter-categoria').value.toLowerCase()
+        search: value('filter-search'),
+        onlyKnown: document.getElementById('filter-known').checked,
+        players: getSelectedPlayers(),
+        time: value('filter-time'),
+        complejidad: value('filter-complejidad'),
+        complejidadOp: operator('filter-complejidad-op'),
+        rank: value('filter-rank'),
+        rankOp: operator('filter-rank-op'),
+        category: value('filter-categoria')
     };
     
-    filteredGames = games.filter(game => {
-        // Para categoría, buscar en las 3 columnas
-        const matchesCategory = filters.categoria === '' || categoryFields.some(field => {
-            const categoryValue = (game[field] || '').toLowerCase();
-            return categoryValue === filters.categoria;
-        });
-        
-        return (
-            compareValues(game.rank, filters.rank, filters.rankOp) &&
-            compareValues(game.complejidad, filters.complejidad, filters.complejidadOp) &&
-            compareValues(game.minplayers, filters.minplayers, filters.minplayersOp) &&
-            compareValues(game.maxplayers, filters.maxplayers, filters.maxplayersOp) &&
-            compareValues(game.maxplaytime, filters.maxplaytime, filters.maxplaytimeOp) &&
-            matchesCategory
-        );
-    });
+    filteredGames = games.filter(game => matchesFilters(game, filters, CATEGORY_FIELDS));
     
+    updateExtraFiltersButton();
+    sortFilteredGames();
     renderTable();
 }
 
 // Limpiar filtros
 function clearFilters() {
-    document.getElementById('filter-rank').value = '';
-    document.getElementById('filter-complejidad').value = '';
-    document.getElementById('filter-minplayers').value = '';
-    document.getElementById('filter-maxplayers').value = '';
-    document.getElementById('filter-maxplaytime').value = '';
-    document.getElementById('filter-categoria').value = '';
+    document.querySelectorAll('.filter-input').forEach(input => {
+        input.value = '';
+    });
+    document.getElementById('filter-known').checked = false;
     
-    // Resetear operadores a >=
+    // Restaurar el operador por defecto de cada filtro
     document.querySelectorAll('.filter-operator').forEach(button => {
-        button.dataset.value = '>=';
-        button.textContent = '≥';
-        button.classList.remove('op-lte', 'op-eq');
-        button.classList.add('op-gte');
+        setOperator(button, button.dataset.default);
     });
     
-    // Resetear sliders a su valor mínimo
-    document.querySelectorAll('.filter-slider').forEach(slider => {
-        slider.value = slider.min;
-    });
+    // Regresar los sliders a su posición sin filtrar
+    document.querySelectorAll('.filter-slider').forEach(resetSlider);
     
+    updateExtraFiltersButton();
     filteredGames = [...games];
-    sortTable('juego');
+    currentSort = { field: 'juego', ascending: true };
+    sortFilteredGames();
+    updateSortIndicators('juego');
+    renderTable();
+}
+
+const operatorStyles = {
+    '>=': { symbol: '≥', className: 'op-gte', name: 'mayor o igual' },
+    '<=': { symbol: '≤', className: 'op-lte', name: 'menor o igual' },
+    '=': { symbol: '=', className: 'op-eq', name: 'igual' }
+};
+
+function setOperator(button, operator) {
+    button.dataset.value = operator;
+    button.textContent = operatorStyles[operator].symbol;
+    button.setAttribute('aria-label', `${button.dataset.name}: ${operatorStyles[operator].name}`);
+    button.classList.remove('op-gte', 'op-lte', 'op-eq');
+    button.classList.add(operatorStyles[operator].className);
 }
 
 // Ciclar operador al hacer click
 function cycleOperator(button) {
-    const operators = ['>=', '<=', '='];
-    const symbols = ['≥', '≤', '='];
-    const currentValue = button.dataset.value;
-    const currentIndex = operators.indexOf(currentValue);
-    const nextIndex = (currentIndex + 1) % operators.length;
-    
-    button.dataset.value = operators[nextIndex];
-    button.textContent = symbols[nextIndex];
-    
-    // Actualizar clase de color
-    button.classList.remove('op-gte', 'op-lte', 'op-eq');
-    switch (operators[nextIndex]) {
-        case '>=': button.classList.add('op-gte'); break;
-        case '<=': button.classList.add('op-lte'); break;
-        case '=': button.classList.add('op-eq'); break;
-    }
+    const operators = Object.keys(operatorStyles);
+    const nextIndex = (operators.indexOf(button.dataset.value) + 1) % operators.length;
+    setOperator(button, operators[nextIndex]);
+}
+
+// Posición sin filtrar: el extremo derecho para ≤, el izquierdo para ≥ y =
+function resetSlider(slider) {
+    const inputId = slider.dataset.target;
+    const operator = document.getElementById(`${inputId}-op`).dataset.value;
+    slider.value = operator === '<=' ? slider.max : slider.min;
+    document.getElementById(inputId).placeholder = slider.value;
 }
 
 // Calcular rangos de sliders desde los datos
 function calculateSliderRanges() {
-    const sliderConfigs = getFilterConfigs().reduce((accumulator, filterConfig) => {
-        accumulator[filterConfig.sliderId] = {
-            field: filterConfig.field,
-            step: filterConfig.step || (filterConfig.field === 'complejidad' ? 0.1 : 1),
-            minOverride: filterConfig.minOverride,
-            inputId: filterConfig.inputId
-        };
-        return accumulator;
-    }, {});
-    
-    Object.keys(sliderConfigs).forEach(sliderId => {
-        const config = sliderConfigs[sliderId];
-        const slider = document.getElementById(sliderId);
-        const input = document.getElementById(config.inputId);
-        if (!slider) return;
+    document.querySelectorAll('.filter-slider').forEach(slider => {
+        const field = slider.dataset.target.replace('filter-', '');
+        const step = Number(slider.getAttribute('step') || 1);
         
         // Obtener valores numéricos válidos
         const values = games
-            .map(g => parseFloat(g[config.field]))
+            .map(g => parseFloat(g[field]))
             .filter(v => !isNaN(v));
         
         if (values.length === 0) return;
         
-        const min = config.minOverride !== undefined ? config.minOverride : Math.min(...values);
-        const max = Math.max(...values);
-        
-        slider.min = min;
-        slider.max = max;
-        slider.step = config.step;
-        slider.value = min;
-        
-        // Actualizar placeholder del input con el valor mínimo
-        if (input) {
-            input.placeholder = min;
-        }
+        slider.min = slider.dataset.min ?? Math.min(...values);
+        // Redondear hacia arriba al paso, para que el extremo incluya el valor más alto
+        slider.max = Number((Math.ceil(Math.max(...values) / step) * step).toFixed(2));
+        slider.step = step;
+        resetSlider(slider);
     });
 }
 
 async function loadJsonResource(url) {
-    const inlineId = url === 'data/games.json' ? 'games-data' : url === 'data/categories.json' ? 'categories-data' : url === 'data/collection-config.json' ? 'collection-config-data' : null;
-    if (inlineId) {
-        const inlineScript = document.getElementById(inlineId);
-        if (inlineScript && inlineScript.textContent.trim()) {
-            return JSON.parse(inlineScript.textContent);
-        }
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
     }
-
-    if (window.location.protocol !== 'file:') {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-        return response.json();
-    }
-
-    return new Promise((resolve, reject) => {
-        const request = new XMLHttpRequest();
-        request.open('GET', url, true);
-        request.overrideMimeType('application/json');
-        request.onload = () => {
-            if (request.status === 0 || (request.status >= 200 && request.status < 300)) {
-                try {
-                    resolve(JSON.parse(request.responseText));
-                } catch (error) {
-                    reject(error);
-                }
-            } else {
-                reject(new Error(`HTTP ${request.status}`));
-            }
-        };
-        request.onerror = () => reject(new Error('Network error'));
-        request.send();
-    });
+    return response.json();
 }
 
 async function loadGames() {
     return loadJsonResource('data/games.json');
-}
-
-async function loadCollectionConfig() {
-    try {
-        const loadedConfig = await loadJsonResource('data/collection-config.json');
-        collectionConfig = {
-            ...cloneDefaultCollectionConfig(),
-            ...loadedConfig,
-            categoryFields: loadedConfig.categoryFields || defaultCollectionConfig.categoryFields,
-            columns: loadedConfig.columns || defaultCollectionConfig.columns,
-            filters: loadedConfig.filters || defaultCollectionConfig.filters,
-            defaultHiddenColumns: loadedConfig.defaultHiddenColumns || defaultCollectionConfig.defaultHiddenColumns
-        };
-    } catch (error) {
-        console.error('No se pudo cargar la configuración de la colección:', error);
-        collectionConfig = cloneDefaultCollectionConfig();
-    }
 }
 
 // Sincronizar slider con input
@@ -564,36 +519,82 @@ function syncSliderToInput(slider) {
 function syncInputToSlider(input) {
     const sliderId = 'slider-' + input.id.replace('filter-', '');
     const slider = document.getElementById(sliderId);
-    if (slider && input.value !== '') {
+    if (!slider) return;
+    if (input.value === '') {
+        resetSlider(slider);
+    } else {
         slider.value = input.value;
     }
+}
+
+// Categorías únicas de los juegos, en orden alfabético
+function getAllCategories() {
+    const categories = new Set();
+    games.forEach(game => {
+        CATEGORY_FIELDS.forEach(field => {
+            if (game[field]) categories.add(game[field]);
+        });
+    });
+    return Array.from(categories).sort((a, b) =>
+        a.localeCompare(b, 'es', { sensitivity: 'base' })
+    );
 }
 
 // Poblar dropdown de categorías con valores únicos
 function populateCategoryDropdown() {
     const categorySelect = document.getElementById('filter-categoria');
     
-    // Obtener todas las categorías únicas de las columnas configuradas
-    const allCategories = new Set();
-    games.forEach(game => {
-        getCategoryFields().forEach(categoryField => {
-            if (game[categoryField.field]) allCategories.add(game[categoryField.field]);
-        });
-    });
-    
-    // Ordenar alfabéticamente
-    const sortedCategories = Array.from(allCategories).sort((a, b) => 
-        a.localeCompare(b, 'es', { sensitivity: 'base' })
-    );
-    
     // Agregar opciones al select
-    sortedCategories.forEach(cat => {
+    getAllCategories().forEach(cat => {
         const option = document.createElement('option');
         option.value = cat.toLowerCase();
         option.textContent = cat;
         categorySelect.appendChild(option);
     });
 }
+
+// Crear encabezados y menús de columnas
+function buildTableControls() {
+    const headerRow = document.querySelector('#games-table thead tr');
+    const columnsMenu = document.getElementById('columns-options');
+    const freezeMenu = document.getElementById('freeze-options');
+    
+    COLUMNS.forEach((column, col) => {
+        const th = document.createElement('th');
+        th.dataset.col = col;
+        if (column.sortable) {
+            th.classList.add('sortable');
+            th.dataset.sort = column.field;
+            // El clic del botón llega al encabezado; el botón permite usar el teclado
+            th.innerHTML = `<button type="button" class="sort-button">${column.label} ↕</button>`;
+        } else {
+            th.textContent = column.label;
+        }
+        if (column.wide) th.classList.add('col-wide');
+        headerRow.appendChild(th);
+        
+        columnsMenu.insertAdjacentHTML('beforeend',
+            `<label><input type="checkbox" data-col="${col}"${column.hidden ? '' : ' checked'}> ${column.label}</label>`);
+        if (col < FREEZABLE_COLUMNS) {
+            freezeMenu.insertAdjacentHTML('beforeend',
+                `<label><input type="radio" name="freeze-col" value="${col}"> ${column.label}</label>`);
+        }
+    });
+}
+
+buildTableControls();
+
+// Ordenamiento en la vista de tarjetas
+const sortSelect = document.getElementById('sort-field');
+CARD_SORT_FIELDS.forEach(field => {
+    sortSelect.add(new Option(COLUMNS.find(column => column.field === field).label, field));
+});
+sortSelect.addEventListener('change', () => sortTable(sortSelect.value));
+// Ordenar de nuevo por el mismo campo invierte la dirección
+document.getElementById('sort-direction').addEventListener('click', () => sortTable(currentSort.field));
+
+// Las columnas congeladas dependen del ancho de la tabla, que cambia al girar la pantalla
+window.addEventListener('resize', applyFrozenColumns);
 
 // Event listeners
 document.querySelectorAll('.filter-input').forEach(input => {
@@ -607,10 +608,23 @@ document.querySelectorAll('.filter-input').forEach(input => {
 document.getElementById('filter-categoria').addEventListener('change', applyFilters);
 
 document.getElementById('clear-filters').addEventListener('click', clearFilters);
+document.getElementById('filter-known').addEventListener('change', applyFilters);
+
+document.getElementById('toggle-extra-filters').addEventListener('click', (e) => {
+    const button = e.currentTarget;
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', expanded);
+    document.querySelector('.filters').classList.toggle('show-extra', expanded);
+    updateExtraFiltersButton();
+});
 
 document.querySelectorAll('.filter-operator').forEach(button => {
+    setOperator(button, button.dataset.value);
     button.addEventListener('click', () => {
         cycleOperator(button);
+        // Con el campo vacío, mover el slider a la posición sin filtrar del nuevo operador
+        const inputId = button.id.replace(/-op$/, '');
+        syncInputToSlider(document.getElementById(inputId));
         applyFilters();
     });
 });
@@ -626,55 +640,7 @@ document.querySelectorAll('.sortable').forEach(th => {
 });
 
 // ============ COLUMNAS OCULTAS ============
-let hiddenColumns = new Set(defaultCollectionConfig.defaultHiddenColumns);
-
-function applyCollectionConfigToUI() {
-    const activeConfig = getActiveCollectionConfig();
-    const title = activeConfig.collectionName || defaultCollectionConfig.collectionName;
-    document.title = title;
-
-    const pageTitle = document.querySelector('.container h1');
-    if (pageTitle) {
-        pageTitle.textContent = title;
-    }
-
-    document.querySelectorAll('#columns-options label').forEach(label => {
-        const checkbox = label.querySelector('input[type="checkbox"]');
-        if (!checkbox) return;
-        const columnIndex = parseInt(checkbox.dataset.col);
-        const columnConfig = getColumnConfigByIndex(columnIndex);
-        if (columnConfig) {
-            checkbox.checked = !hiddenColumns.has(columnIndex);
-            label.lastChild.textContent = ` ${columnConfig.label}`;
-        }
-    });
-
-    document.querySelectorAll('#freeze-options label').forEach(label => {
-        const radio = label.querySelector('input[type="radio"]');
-        if (!radio) return;
-        if (radio.value === '-1') {
-            label.lastChild.textContent = ' Ninguna';
-            return;
-        }
-        const columnConfig = getColumnConfigByIndex(parseInt(radio.value));
-        if (columnConfig) {
-            label.lastChild.textContent = ` ${columnConfig.freezeLabel || columnConfig.label}`;
-        }
-    });
-
-    document.querySelectorAll('#games-table th[data-col]').forEach(th => {
-        const columnIndex = parseInt(th.dataset.col);
-        const columnConfig = getColumnConfigByIndex(columnIndex);
-        if (!columnConfig) return;
-
-        const baseLabel = columnConfig.label;
-        if (th.classList.contains('sortable')) {
-            th.textContent = `${baseLabel} ↕`;
-        } else {
-            th.textContent = baseLabel;
-        }
-    });
-}
+const hiddenColumns = new Set(COLUMNS.flatMap((column, col) => column.hidden ? [col] : []));
 
 function applyColumnVisibility() {
     const table = document.getElementById('games-table');
@@ -813,19 +779,7 @@ document.querySelectorAll('input[name="freeze-col"]').forEach(radio => {
 function populateCategoryDescriptions() {
     const container = document.getElementById('category-descriptions');
     
-    // Obtener todas las categorías ordenadas
-    const allCategories = new Set();
-    games.forEach(game => {
-        getCategoryFields().forEach(categoryField => {
-            if (game[categoryField.field]) allCategories.add(game[categoryField.field]);
-        });
-    });
-    
-    const sortedCategories = Array.from(allCategories).sort((a, b) => 
-        a.localeCompare(b, 'es', { sensitivity: 'base' })
-    );
-    
-    container.innerHTML = sortedCategories.map(cat => {
+    container.innerHTML = getAllCategories().map(cat => {
         const info = categoryDescriptions[cat];
         if (!info) {
             return `
@@ -845,19 +799,27 @@ function populateCategoryDescriptions() {
     }).join('');
 }
 
+// Mostrar u ocultar una ventana, bloqueando el desplazamiento de la página
+function setModalOpen(modal, open) {
+    modal.style.display = open ? 'flex' : 'none';
+    document.body.classList.toggle('modal-open', open);
+}
+
 // Mostrar/ocultar modal
+function closeCategoryModal() {
+    setModalOpen(document.getElementById('category-modal'), false);
+    document.getElementById('btn-category-help').focus({ preventScroll: true });
+}
+
 document.getElementById('btn-category-help').addEventListener('click', () => {
-    document.getElementById('category-modal').style.display = 'flex';
+    setModalOpen(document.getElementById('category-modal'), true);
+    document.getElementById('close-category-modal').focus();
 });
 
-document.getElementById('close-category-modal').addEventListener('click', () => {
-    document.getElementById('category-modal').style.display = 'none';
-});
+document.getElementById('close-category-modal').addEventListener('click', closeCategoryModal);
 
 document.getElementById('category-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'category-modal') {
-        document.getElementById('category-modal').style.display = 'none';
-    }
+    if (e.target.id === 'category-modal') closeCategoryModal();
 });
 
 // Tooltip para categorías en la tabla
@@ -903,20 +865,74 @@ function hideCategoryTooltip() {
     }, 200);
 }
 
-// Delegación de eventos para celdas de categoría
-document.getElementById('games-tbody').addEventListener('click', (e) => {
-    const cell = e.target.closest('td[data-category]');
-    if (cell) {
-        const category = cell.dataset.category;
-        if (category) {
-            showCategoryTooltip(e, category);
+// ============ ELEGIR AL AZAR ============
+const randomModal = document.getElementById('random-modal');
+let lastPick = null;
+
+function pickRandomGame() {
+    const playable = playableAlone(filteredGames);
+    // Evitar repetir el anterior cuando hay más de una opción
+    const candidates = playable.length > 1
+        ? playable.filter(game => game !== lastPick)
+        : playable;
+    if (candidates.length === 0) return;
+    
+    lastPick = candidates[Math.floor(Math.random() * candidates.length)];
+    const container = document.getElementById('random-game');
+    container.innerHTML = formatCard(lastPick);
+    container.querySelector('details').open = true;
+    
+    const again = document.getElementById('btn-random-again');
+    again.disabled = playable.length < 2;
+    setModalOpen(randomModal, true);
+    again.focus();
+}
+
+function closeRandomModal() {
+    setModalOpen(randomModal, false);
+    tooltip.style.display = 'none';
+    document.getElementById('btn-random').focus({ preventScroll: true });
+}
+
+document.getElementById('btn-random').addEventListener('click', pickRandomGame);
+document.getElementById('btn-random-again').addEventListener('click', pickRandomGame);
+document.getElementById('close-random-modal').addEventListener('click', closeRandomModal);
+randomModal.addEventListener('click', (e) => {
+    if (e.target === randomModal) closeRandomModal();
+});
+// Escape cierra la ventana o el aviso que esté abierto
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (randomModal.style.display !== 'none') closeRandomModal();
+    if (document.getElementById('category-modal').style.display !== 'none') closeCategoryModal();
+    tooltip.style.display = 'none';
+});
+
+// ============ VOLVER ARRIBA ============
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+    backToTop.hidden = window.scrollY < 600;
+}, { passive: true });
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// El aviso de categoría es fijo: al desplazarse dejaría de señalar su categoría
+document.addEventListener('scroll', () => {
+    tooltip.style.display = 'none';
+}, { capture: true, passive: true });
+
+// Delegación de eventos para las categorías de la tabla y las tarjetas
+['games-tbody', 'games-cards', 'random-game'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+        const element = e.target.closest('[data-category]');
+        if (element && element.dataset.category) {
+            showCategoryTooltip(e, element.dataset.category);
         }
-    }
+    });
 });
 
 // Cerrar tooltip al hacer click fuera
 document.addEventListener('click', (e) => {
-    if (!e.target.closest('td[data-category]') && !e.target.closest('.category-tooltip')) {
+    if (!e.target.closest('[data-category]') && !e.target.closest('.category-tooltip')) {
         tooltip.style.display = 'none';
     }
 });
@@ -938,20 +954,12 @@ function closeInstructions(e) {
 
 const instructionsBtn = document.getElementById('btn-instructions');
 instructionsBtn.addEventListener('click', toggleInstructions);
-instructionsBtn.addEventListener('touchend', toggleInstructions);
 
 const closeInstructionsBtn = document.getElementById('close-instructions');
 closeInstructionsBtn.addEventListener('click', closeInstructions);
-closeInstructionsBtn.addEventListener('touchend', closeInstructions);
 
 async function loadCategoryDescriptions() {
     try {
-        const activeConfig = getActiveCollectionConfig();
-        if (activeConfig.categoryDescriptions) {
-            categoryDescriptions = activeConfig.categoryDescriptions;
-            return;
-        }
-
         categoryDescriptions = await loadJsonResource('data/categories.json');
     } catch (error) {
         console.error('No se pudieron cargar las descripciones de categorías:', error);
@@ -961,20 +969,17 @@ async function loadCategoryDescriptions() {
 
 // Inicializar sliders, dropdown de categorías y ordenar por Juego al cargar
 (async function init() {
-    await loadCollectionConfig();
-
     try {
         games = await loadGames();
     } catch (error) {
         console.error('No se pudieron cargar los juegos:', error);
         games = [];
+        document.getElementById('no-results').textContent = 'No se pudieron cargar los juegos. Recarga la página.';
     }
 
-    hiddenColumns = new Set(getActiveCollectionConfig().defaultHiddenColumns || defaultCollectionConfig.defaultHiddenColumns);
     filteredGames = [...games];
     colorRanges = calculateColorRanges();
     await loadCategoryDescriptions();
-    applyCollectionConfigToUI();
     calculateSliderRanges();
     populateCategoryDropdown();
     populateCategoryDescriptions();
