@@ -189,7 +189,7 @@ function getCellColor(game, column) {
 // Categoría como texto, o el GIF para GAMBLING
 function formatCategory(category) {
     if (category === 'GAMBLING') {
-        return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAM/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif">';
+        return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAS/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif" width="120" height="90" loading="lazy">';
     }
     return category || '';
 }
@@ -209,7 +209,7 @@ function formatCell(game, column, index) {
     if (column.category) return formatCategory(game[column.field]);
     switch (column.field) {
         case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
-        case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail">`;
+        case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail" loading="lazy">`;
         case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>${formatIdealBadge(game)}`;
         case 'complejidad': return formatComplexity(game.complejidad);
         default: return game[column.field];
