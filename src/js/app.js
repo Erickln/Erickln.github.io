@@ -423,18 +423,13 @@ function clearFilters() {
     document.getElementById('filter-maxplaytime').value = '';
     document.getElementById('filter-categoria').value = '';
     
-    // Resetear operadores a >=
+    // Restaurar el operador por defecto de cada filtro
     document.querySelectorAll('.filter-operator').forEach(button => {
-        button.dataset.value = '>=';
-        button.textContent = '≥';
-        button.classList.remove('op-lte', 'op-eq');
-        button.classList.add('op-gte');
+        setOperator(button, button.dataset.default);
     });
     
-    // Resetear sliders a su valor mínimo
-    document.querySelectorAll('.filter-slider').forEach(slider => {
-        slider.value = slider.min;
-    });
+    // Regresar los sliders a su posición sin filtrar
+    document.querySelectorAll('.filter-slider').forEach(resetSlider);
     
     filteredGames = [...games];
     currentSort = { field: 'juego', ascending: true };
@@ -443,24 +438,32 @@ function clearFilters() {
     renderTable();
 }
 
+const operatorStyles = {
+    '>=': { symbol: '≥', className: 'op-gte' },
+    '<=': { symbol: '≤', className: 'op-lte' },
+    '=': { symbol: '=', className: 'op-eq' }
+};
+
+function setOperator(button, operator) {
+    button.dataset.value = operator;
+    button.textContent = operatorStyles[operator].symbol;
+    button.classList.remove('op-gte', 'op-lte', 'op-eq');
+    button.classList.add(operatorStyles[operator].className);
+}
+
 // Ciclar operador al hacer click
 function cycleOperator(button) {
-    const operators = ['>=', '<=', '='];
-    const symbols = ['≥', '≤', '='];
-    const currentValue = button.dataset.value;
-    const currentIndex = operators.indexOf(currentValue);
-    const nextIndex = (currentIndex + 1) % operators.length;
-    
-    button.dataset.value = operators[nextIndex];
-    button.textContent = symbols[nextIndex];
-    
-    // Actualizar clase de color
-    button.classList.remove('op-gte', 'op-lte', 'op-eq');
-    switch (operators[nextIndex]) {
-        case '>=': button.classList.add('op-gte'); break;
-        case '<=': button.classList.add('op-lte'); break;
-        case '=': button.classList.add('op-eq'); break;
-    }
+    const operators = Object.keys(operatorStyles);
+    const nextIndex = (operators.indexOf(button.dataset.value) + 1) % operators.length;
+    setOperator(button, operators[nextIndex]);
+}
+
+// Posición sin filtrar: el extremo derecho para ≤, el izquierdo para ≥ y =
+function resetSlider(slider) {
+    const inputId = slider.dataset.target;
+    const operator = document.getElementById(`${inputId}-op`).dataset.value;
+    slider.value = operator === '<=' ? slider.max : slider.min;
+    document.getElementById(inputId).placeholder = slider.value;
 }
 
 // Calcular rangos de sliders desde los datos
@@ -469,8 +472,7 @@ function calculateSliderRanges() {
         accumulator[filterConfig.sliderId] = {
             field: filterConfig.field,
             step: filterConfig.step || (filterConfig.field === 'complejidad' ? 0.1 : 1),
-            minOverride: filterConfig.minOverride,
-            inputId: filterConfig.inputId
+            minOverride: filterConfig.minOverride
         };
         return accumulator;
     }, {});
@@ -478,7 +480,6 @@ function calculateSliderRanges() {
     Object.keys(sliderConfigs).forEach(sliderId => {
         const config = sliderConfigs[sliderId];
         const slider = document.getElementById(sliderId);
-        const input = document.getElementById(config.inputId);
         if (!slider) return;
         
         // Obtener valores numéricos válidos
@@ -489,17 +490,13 @@ function calculateSliderRanges() {
         if (values.length === 0) return;
         
         const min = config.minOverride !== undefined ? config.minOverride : Math.min(...values);
-        const max = Math.max(...values);
+        // Redondear hacia arriba al paso, para que el extremo incluya el valor más alto
+        const max = Number((Math.ceil(Math.max(...values) / config.step) * config.step).toFixed(2));
         
         slider.min = min;
         slider.max = max;
         slider.step = config.step;
-        slider.value = min;
-        
-        // Actualizar placeholder del input con el valor mínimo
-        if (input) {
-            input.placeholder = min;
-        }
+        resetSlider(slider);
     });
 }
 
@@ -546,7 +543,10 @@ function syncSliderToInput(slider) {
 function syncInputToSlider(input) {
     const sliderId = 'slider-' + input.id.replace('filter-', '');
     const slider = document.getElementById(sliderId);
-    if (slider && input.value !== '') {
+    if (!slider) return;
+    if (input.value === '') {
+        resetSlider(slider);
+    } else {
         slider.value = input.value;
     }
 }
@@ -593,6 +593,9 @@ document.getElementById('clear-filters').addEventListener('click', clearFilters)
 document.querySelectorAll('.filter-operator').forEach(button => {
     button.addEventListener('click', () => {
         cycleOperator(button);
+        // Con el campo vacío, mover el slider a la posición sin filtrar del nuevo operador
+        const inputId = button.id.replace(/-op$/, '');
+        syncInputToSlider(document.getElementById(inputId));
         applyFilters();
     });
 });
