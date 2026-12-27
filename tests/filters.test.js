@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { normalizeText, compareValues, fitsPlayers, matchesFilters, playableAlone, sortGames } = require('../src/js/filters.js');
+const { normalizeText, compareValues, fitsPlayers, matchesFilters, playableAlone, difficultyLabel, sortGames } = require('../src/js/filters.js');
 
 const CATEGORY_FIELDS = ['categoria', 'categoria2', 'categoria3'];
 
@@ -56,6 +56,10 @@ test('la categoría se busca en las tres columnas', () => {
 test('las expansiones no se pueden jugar solas', () => {
     const list = [game(), game({ juego: 'Extra', expansion_de: 'Dune: Imperium' })];
     assert.deepStrictEqual(names(playableAlone(list)), ['Dune: Imperium']);
+});
+
+test('difficultyLabel traduce la complejidad', () => {
+    assert.deepStrictEqual(['1.9', '2', '2.99', '3', 'N/A'].map(difficultyLabel), ['Fácil', 'Media', 'Media', 'Difícil', 'Sin dato']);
 });
 
 test('sortGames ordena números como números', () => {

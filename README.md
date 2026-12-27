@@ -50,7 +50,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 | Tiempo | Partidas cortas | Partidas largas |
 
 ### 📱 Diseño Responsivo
-- En teléfonos, cada juego es una tarjeta; tócala para ver la descripción, las categorías y el rank
+- En teléfonos, cada juego es una tarjeta; tócala para ver la descripción, las categorías, el ranking y enlaces para aprender a jugar
 - En pantallas anchas, tabla completa
 - Modo oscuro por defecto
 - Interfaz táctil amigable

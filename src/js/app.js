@@ -234,6 +234,18 @@ function formatStatus(value) {
     return value || '';
 }
 
+// Enlaces de búsqueda: no hace falta guardar direcciones en los datos
+function formatLinks(game) {
+    const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`como jugar ${game.juego}`)}`;
+    const bgg = `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(game.juego)}`;
+    return `
+        <div class="card-links">
+            <a href="${video}" target="_blank" rel="noopener">▶ Cómo se juega</a>
+            <a href="${bgg}" target="_blank" rel="noopener">Ver en BoardGameGeek</a>
+        </div>
+    `;
+}
+
 function formatCard(game) {
     const time = formatRange(game.minplaytime, game.maxplaytime);
     const complexity = getCellColor(game, { field: 'complejidad' });
@@ -256,7 +268,7 @@ function formatCard(game) {
                         <span>⏱️ ${time}${time === 'N/A' ? '' : ' min'}</span>
                     </span>
                     <span class="card-facts">
-                        <span class="card-chip" style="border-color: ${complexity}">Complejidad ${formatComplexity(game.complejidad)}</span>
+                        <span class="card-chip" style="border-color: ${complexity}">${difficultyLabel(game.complejidad)} · ${formatComplexity(game.complejidad)}</span>
                         <span class="card-chip" style="border-color: ${getSeJugarColor(game.se_jugar)}; background-color: ${getSeJugarColor(game.se_jugar)}">${formatStatus(game.se_jugar)}</span>
                     </span>
                 </div>
@@ -264,7 +276,8 @@ function formatCard(game) {
             <div class="card-details">
                 <p>${game.trata}</p>
                 <div class="card-categories">${categories}</div>
-                <p>Rank en BoardGameGeek: ${game.rank}</p>
+                <p>Ranking en BoardGameGeek: ${game.rank}</p>
+                ${formatLinks(game)}
             </div>
         </details>
     `;

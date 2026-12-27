@@ -1019,6 +1019,25 @@ td[data-category]:hover {
     line-height: 1.5;
 }
 
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-links a {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
 .card-categories {
     display: flex;
     flex-wrap: wrap;

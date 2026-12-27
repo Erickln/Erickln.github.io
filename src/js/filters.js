@@ -55,6 +55,14 @@ function playableAlone(list) {
     return list.filter(game => !game.expansion_de);
 }
 
+// Complejidad de BoardGameGeek (1 a 5) en palabras
+function difficultyLabel(complexity) {
+    const value = parseFloat(complexity);
+    if (isNaN(value)) return 'Sin dato';
+    if (value < 2) return 'Fácil';
+    return value < 3 ? 'Media' : 'Difícil';
+}
+
 // Ordena la lista en su lugar. Los valores N/A quedan al final en ambas direcciones.
 function sortGames(list, field, { ascending = true, numeric = false } = {}) {
     return list.sort((a, b) => {
@@ -88,5 +96,5 @@ function sortGames(list, field, { ascending = true, numeric = false } = {}) {
 
 // Para las pruebas en Node; en el navegador las funciones quedan globales
 if (typeof module !== 'undefined') {
-    module.exports = { normalizeText, compareValues, fitsPlayers, matchesFilters, playableAlone, sortGames };
+    module.exports = { normalizeText, compareValues, fitsPlayers, matchesFilters, playableAlone, difficultyLabel, sortGames };
 }
