@@ -767,14 +767,20 @@ function populateCategoryDescriptions() {
     }).join('');
 }
 
+// Mostrar u ocultar una ventana, bloqueando el desplazamiento de la página
+function setModalOpen(modal, open) {
+    modal.style.display = open ? 'flex' : 'none';
+    document.body.classList.toggle('modal-open', open);
+}
+
 // Mostrar/ocultar modal
 function closeCategoryModal() {
-    document.getElementById('category-modal').style.display = 'none';
+    setModalOpen(document.getElementById('category-modal'), false);
     document.getElementById('btn-category-help').focus({ preventScroll: true });
 }
 
 document.getElementById('btn-category-help').addEventListener('click', () => {
-    document.getElementById('category-modal').style.display = 'flex';
+    setModalOpen(document.getElementById('category-modal'), true);
     document.getElementById('close-category-modal').focus();
 });
 
@@ -846,12 +852,12 @@ function pickRandomGame() {
     
     const again = document.getElementById('btn-random-again');
     again.disabled = playable.length < 2;
-    randomModal.style.display = 'flex';
+    setModalOpen(randomModal, true);
     again.focus();
 }
 
 function closeRandomModal() {
-    randomModal.style.display = 'none';
+    setModalOpen(randomModal, false);
     tooltip.style.display = 'none';
     document.getElementById('btn-random').focus({ preventScroll: true });
 }
@@ -869,6 +875,11 @@ document.addEventListener('keydown', (e) => {
     if (document.getElementById('category-modal').style.display !== 'none') closeCategoryModal();
     tooltip.style.display = 'none';
 });
+
+// El aviso de categoría es fijo: al desplazarse dejaría de señalar su categoría
+document.addEventListener('scroll', () => {
+    tooltip.style.display = 'none';
+}, { capture: true, passive: true });
 
 // Delegación de eventos para las categorías de la tabla y las tarjetas
 ['games-tbody', 'games-cards', 'random-game'].forEach(id => {
