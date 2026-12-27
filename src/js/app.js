@@ -435,22 +435,20 @@ function cycleOperator(button) {
 // Posición sin filtrar: el extremo derecho para ≤, el izquierdo para ≥ y =
 function resetSlider(slider) {
     const inputId = slider.dataset.target;
-    const button = document.getElementById(`${inputId}-op`);
-    const operator = button ? button.dataset.value : slider.dataset.operator;
+    const operator = document.getElementById(`${inputId}-op`).dataset.value;
     slider.value = operator === '<=' ? slider.max : slider.min;
-    // Los filtros sin botón de operador conservan el texto "Cualquiera"
-    if (button) document.getElementById(inputId).placeholder = slider.value;
+    document.getElementById(inputId).placeholder = slider.value;
 }
 
 // Calcular rangos de sliders desde los datos
 function calculateSliderRanges() {
     document.querySelectorAll('.filter-slider').forEach(slider => {
-        const fields = (slider.dataset.fields || slider.dataset.target.replace('filter-', '')).split(' ');
+        const field = slider.dataset.target.replace('filter-', '');
         const step = Number(slider.getAttribute('step') || 1);
         
         // Obtener valores numéricos válidos
         const values = games
-            .flatMap(g => fields.map(field => parseFloat(g[field])))
+            .map(g => parseFloat(g[field]))
             .filter(v => !isNaN(v));
         
         if (values.length === 0) return;

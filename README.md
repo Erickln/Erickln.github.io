@@ -97,7 +97,7 @@ python3 -m http.server 8000
 Abrir `index.html` con doble clic no funciona, porque el navegador no permite leer los archivos de `data/`.
 
 ### Cómo usar los filtros:
-1. Escribe cuántos son y cuántos minutos tienen, o usa los sliders
+1. Elige cuántos son y cuánto tiempo tienen
 2. En complejidad y rank, cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
 3. Selecciona una categoría del menú desplegable
    - En teléfonos, complejidad, rank y categoría están en **Más filtros**

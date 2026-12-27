@@ -18,7 +18,7 @@
             <div class="instructions-content">
                 <h3>📋 Instrucciones de Uso</h3>
                 <ul>
-                    <li><strong>🔍 Filtros:</strong> Escribe cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, rank o categoría<span class="mobile-only"> en "Más filtros"</span>. La ★ marca los juegos ideales para ese número de jugadores.</li>
+                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, rank o categoría<span class="mobile-only"> en "Más filtros"</span>. La ★ marca los juegos ideales para ese número de jugadores.</li>
                     <li><strong>🔢 Operadores:</strong> Presiona los botones (≥, ≤, =) para cambiar el tipo de comparación.</li>
                     <li><strong>🔎 Buscar:</strong> Escribe parte del nombre, o marca "Solo los que sé jugar".</li>
                     <li><strong>🎲 Al azar:</strong> "Elegir al azar" escoge un juego entre los que pasan tus filtros (las expansiones no cuentan).</li>
@@ -43,13 +43,33 @@
                 </div>
                 <div class="filter-group">
                     <label for="filter-players">¿Cuántos somos?</label>
-                    <input type="number" min="1" inputmode="numeric" id="filter-players" placeholder="Cualquiera" class="filter-input">
-                    <input type="range" id="slider-players" class="filter-slider" data-target="filter-players" aria-label="Deslizador de jugadores" data-fields="minplayers maxplayers" data-operator=">=">
+                    <select id="filter-players" class="filter-input filter-full">
+                        <option value="">Cualquiera</option>
+                        <option value="1">1 (solo)</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11 o más</option>
+                    </select>
                 </div>
                 <div class="filter-group">
-                    <label for="filter-time">¿Cuánto tiempo tenemos? (min)</label>
-                    <input type="number" min="1" inputmode="numeric" id="filter-time" placeholder="Cualquiera" class="filter-input">
-                    <input type="range" id="slider-time" class="filter-slider" data-target="filter-time" aria-label="Deslizador de tiempo" data-fields="maxplaytime" data-operator="<=">
+                    <label for="filter-time">¿Cuánto tiempo?</label>
+                    <select id="filter-time" class="filter-input filter-full">
+                        <option value="">Sin límite</option>
+                        <option value="15">15 min</option>
+                        <option value="30">30 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">1 hora</option>
+                        <option value="90">1½ horas</option>
+                        <option value="120">2 horas</option>
+                        <option value="180">3 horas</option>
+                    </select>
                 </div>
                 <button type="button" id="toggle-extra-filters" class="btn-columns btn-more-filters mobile-only" aria-expanded="false">Más filtros ▾</button>
                 <div class="filter-group filter-extra">
