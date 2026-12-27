@@ -295,7 +295,7 @@ function renderTable() {
     applyFrozenColumns();
 }
 
-// Ordenar tabla
+// Clic en un encabezado: elegir la columna o invertir la dirección
 function sortTable(field) {
     if (currentSort.field === field) {
         currentSort.ascending = !currentSort.ascending;
@@ -303,6 +303,16 @@ function sortTable(field) {
         currentSort.field = field;
         currentSort.ascending = true;
     }
+    
+    sortFilteredGames();
+    updateSortIndicators(field);
+    renderTable();
+}
+
+// Aplicar el orden actual sin cambiarlo
+function sortFilteredGames() {
+    const { field } = currentSort;
+    if (!field) return;
     
     const isNumeric = getNumericFields().includes(field);
     
@@ -333,9 +343,6 @@ function sortTable(field) {
         if (valA > valB) return currentSort.ascending ? 1 : -1;
         return 0;
     });
-    
-    updateSortIndicators(field);
-    renderTable();
 }
 
 // Actualizar indicadores de ordenamiento
@@ -403,6 +410,7 @@ function applyFilters() {
         );
     });
     
+    sortFilteredGames();
     renderTable();
 }
 
@@ -429,7 +437,10 @@ function clearFilters() {
     });
     
     filteredGames = [...games];
-    sortTable('juego');
+    currentSort = { field: 'juego', ascending: true };
+    sortFilteredGames();
+    updateSortIndicators('juego');
+    renderTable();
 }
 
 // Ciclar operador al hacer click
