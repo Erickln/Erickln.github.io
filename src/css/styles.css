@@ -361,8 +361,48 @@ select.filter-input {
     accent-color: var(--accent-color);
 }
 
-.btn-clear {
+.filter-actions {
     grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.filter-actions button {
+    flex: 1;
+    max-width: 300px;
+}
+
+.btn-random {
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    min-height: 44px;
+}
+
+.btn-random:hover:not(:disabled),
+.btn-random:active:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn-random:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.random-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-clear {
     width: 100%;
     padding: 12px;
     background-color: var(--danger-color);

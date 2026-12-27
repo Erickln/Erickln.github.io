@@ -279,6 +279,7 @@ function renderTable() {
     
     tbody.innerHTML = '';
     renderCards();
+    document.getElementById('btn-random').disabled = filteredGames.length === 0;
     
     if (filteredGames.length === 0) {
         noResults.style.display = 'block';
@@ -872,8 +873,45 @@ function hideCategoryTooltip() {
     }, 200);
 }
 
+// ============ ELEGIR AL AZAR ============
+const randomModal = document.getElementById('random-modal');
+let lastPick = null;
+
+function pickRandomGame() {
+    // Evitar repetir el anterior cuando hay más de una opción
+    const candidates = filteredGames.length > 1
+        ? filteredGames.filter(game => game !== lastPick)
+        : filteredGames;
+    if (candidates.length === 0) return;
+    
+    lastPick = candidates[Math.floor(Math.random() * candidates.length)];
+    const container = document.getElementById('random-game');
+    container.innerHTML = formatCard(lastPick);
+    container.querySelector('details').open = true;
+    
+    const again = document.getElementById('btn-random-again');
+    again.disabled = filteredGames.length < 2;
+    randomModal.style.display = 'flex';
+    again.focus();
+}
+
+function closeRandomModal() {
+    randomModal.style.display = 'none';
+    tooltip.style.display = 'none';
+}
+
+document.getElementById('btn-random').addEventListener('click', pickRandomGame);
+document.getElementById('btn-random-again').addEventListener('click', pickRandomGame);
+document.getElementById('close-random-modal').addEventListener('click', closeRandomModal);
+randomModal.addEventListener('click', (e) => {
+    if (e.target === randomModal) closeRandomModal();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && randomModal.style.display !== 'none') closeRandomModal();
+});
+
 // Delegación de eventos para las categorías de la tabla y las tarjetas
-['games-tbody', 'games-cards'].forEach(id => {
+['games-tbody', 'games-cards', 'random-game'].forEach(id => {
     document.getElementById(id).addEventListener('click', (e) => {
         const element = e.target.closest('[data-category]');
         if (element && element.dataset.category) {
