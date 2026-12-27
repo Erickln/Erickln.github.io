@@ -159,6 +159,16 @@ h2 {
     grid-column: span 2;
 }
 
+/* Alinear los campos aunque una de las dos preguntas ocupe dos líneas */
+.filter-group > label[for] {
+    margin-bottom: auto;
+}
+
+.btn-more-filters {
+    grid-column: span 2;
+    min-height: 44px;
+}
+
 .ideal-badge {
     display: block;
     margin-top: 4px;
@@ -928,7 +938,8 @@ td[data-category]:hover {
 @media (max-width: 767.98px) {
     .columns-panel,
     .table-container,
-    .desktop-only {
+    .desktop-only,
+    .filters:not(.show-extra) .filter-extra {
         display: none;
     }
 }

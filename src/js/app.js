@@ -398,6 +398,16 @@ function fitsPlayers(game, players) {
     return (isNaN(min) || players >= min) && (isNaN(max) || players <= max);
 }
 
+// El botón "Más filtros" indica cuántos filtros ocultos están en uso
+function updateExtraFiltersButton() {
+    const button = document.getElementById('toggle-extra-filters');
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    const active = Array.from(document.querySelectorAll('.filter-extra .filter-input'))
+        .filter(input => input.value !== '').length;
+    const count = active ? ` (${active})` : '';
+    button.textContent = `${expanded ? 'Menos' : 'Más'} filtros${count} ${expanded ? '▴' : '▾'}`;
+}
+
 // Aplicar filtros
 function applyFilters() {
     const value = id => document.getElementById(id).value;
@@ -414,6 +424,7 @@ function applyFilters() {
         (category === '' || CATEGORY_FIELDS.some(field => (game[field] || '').toLowerCase() === category))
     );
     
+    updateExtraFiltersButton();
     sortFilteredGames();
     renderTable();
 }
@@ -432,6 +443,7 @@ function clearFilters() {
     // Regresar los sliders a su posición sin filtrar
     document.querySelectorAll('.filter-slider').forEach(resetSlider);
     
+    updateExtraFiltersButton();
     filteredGames = [...games];
     currentSort = { field: 'juego', ascending: true };
     sortFilteredGames();
@@ -602,6 +614,14 @@ document.querySelectorAll('.filter-input').forEach(input => {
 document.getElementById('filter-categoria').addEventListener('change', applyFilters);
 
 document.getElementById('clear-filters').addEventListener('click', clearFilters);
+
+document.getElementById('toggle-extra-filters').addEventListener('click', (e) => {
+    const button = e.currentTarget;
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', expanded);
+    document.querySelector('.filters').classList.toggle('show-extra', expanded);
+    updateExtraFiltersButton();
+});
 
 document.querySelectorAll('.filter-operator').forEach(button => {
     button.addEventListener('click', () => {

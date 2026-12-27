@@ -94,6 +94,7 @@ Abrir `index.html` con doble clic no funciona, porque el navegador no permite le
 1. Escribe cuántos son y cuántos minutos tienen, o usa los sliders
 2. En complejidad y rank, cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
 3. Selecciona una categoría del menú desplegable
+   - En teléfonos, complejidad, rank y categoría están en **Más filtros**
 4. Los resultados se actualizan automáticamente
 
 ### Cómo personalizar la vista (pantallas anchas):
