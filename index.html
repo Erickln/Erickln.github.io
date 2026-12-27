@@ -22,19 +22,28 @@
         <div id="instructions-panel" class="instructions-panel" style="display: none;">
             <div class="instructions-content">
                 <h3>📋 Instrucciones de Uso</h3>
-                <ul>
-                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, ranking o categoría<span class="mobile-only"> en "Más filtros"</span>. La ★ marca los juegos ideales para ese número de jugadores.</li>
-                    <li><strong>🔢 Operadores:</strong> Presiona los botones (≥, ≤, =) para cambiar el tipo de comparación.</li>
+                <!-- Teléfonos (tarjetas) -->
+                <ul class="mobile-only">
+                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen. La ★ marca los juegos ideales para ese número de jugadores.</li>
+                    <li><strong>➕ Más filtros:</strong> Complejidad, ranking y categoría. Toca ≤, ≥ o = para cambiar la comparación, y ℹ️ para ver qué significa cada categoría.</li>
                     <li><strong>🔎 Buscar:</strong> Escribe parte del nombre, o marca "Solo los que sé jugar".</li>
                     <li><strong>🎲 Al azar:</strong> "Elegir al azar" escoge un juego entre los que pasan tus filtros (las expansiones no cuentan).</li>
-                    <li class="desktop-only"><strong>📊 Ordenar:</strong> Toca cualquier encabezado de columna con ↕ para ordenar la tabla.</li>
-                    <li class="mobile-only"><strong>📊 Ordenar:</strong> Elige un campo en "Ordenar por" y usa la flecha para invertir el orden.</li>
-                    <li class="mobile-only"><strong>🃏 Detalles:</strong> Toca un juego para ver de qué trata, sus categorías y enlaces para aprender a jugar.</li>
-                    <li class="desktop-only"><strong>🔗 BoardGameGeek:</strong> Haz clic en el nombre de un juego para abrir su página.</li>
-                    <li class="desktop-only"><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
-                    <li class="desktop-only"><strong>❄️ Congelar:</strong> Fija columnas a la izquierda para que no se muevan al desplazarte.</li>
-                    <li><strong>🎨 Colores:</strong> Los colores van de verde (mejor) a rojo (peor) según cada métrica.</li>
-                    <li><strong>ℹ️ Categorías:</strong> Presiona el botón ℹ️ junto a "Categoría" para ver descripciones, o toca una categoría de un juego.</li>
+                    <li><strong>📊 Ordenar:</strong> Elige un campo en "Ordenar por" y usa la flecha para invertir el orden.</li>
+                    <li><strong>🃏 Detalles:</strong> Toca un juego para ver de qué trata, sus categorías y su ranking. Ahí mismo hay un video de cómo se juega y su página en BoardGameGeek.</li>
+                    <li><strong>🎨 Colores:</strong> El borde de la dificultad va de verde (fácil) a rojo (difícil). La etiqueta verde o roja dice si sé jugarlo.</li>
+                </ul>
+                <!-- Pantallas anchas (tabla) -->
+                <ul class="desktop-only">
+                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen, o filtra por complejidad, ranking y categoría. La ★ marca los juegos ideales para ese número de jugadores.</li>
+                    <li><strong>🔢 Operadores:</strong> Haz clic en ≤, ≥ o = para cambiar la comparación de complejidad y ranking.</li>
+                    <li><strong>🔎 Buscar:</strong> Escribe parte del nombre, o marca "Solo los que sé jugar".</li>
+                    <li><strong>🎲 Al azar:</strong> "Elegir al azar" escoge un juego entre los que pasan tus filtros (las expansiones no cuentan).</li>
+                    <li><strong>📊 Ordenar:</strong> Haz clic en un encabezado con ↕; otro clic invierte el orden.</li>
+                    <li><strong>🔗 BoardGameGeek:</strong> Haz clic en el nombre de un juego para abrir su página.</li>
+                    <li><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
+                    <li><strong>❄️ Congelar:</strong> Fija columnas a la izquierda para que no se muevan al desplazarte.</li>
+                    <li><strong>🎨 Colores:</strong> En los números, de verde (mejor) a rojo (peor). En "Sé jugarlo", verde es sí y rojo es no.</li>
+                    <li><strong>ℹ️ Categorías:</strong> Haz clic en ℹ️ junto a "Categoría" para ver todas las descripciones, o en una categoría de la tabla.</li>
                 </ul>
                 <button type="button" id="close-instructions" class="btn-close-instructions">Entendido ✓</button>
             </div>
