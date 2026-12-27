@@ -524,7 +524,8 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "Terraforming Mars: Prelude",
@@ -541,7 +542,8 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "Terraforming Mars: Venus Next",
@@ -558,7 +560,8 @@
         "categoria": "Estrategia",
         "categoria2": "Construcción de Motores",
         "categoria3": "Economía",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Terraforming Mars"
     },
     {
         "juego": "That's Not a Hat",
@@ -626,7 +629,8 @@
         "categoria": "Fiesta",
         "categoria2": "Deducción Social",
         "categoria3": "Faroleo",
-        "se_jugar": "Sí"
+        "se_jugar": "Sí",
+        "expansion_de": "Ultimate Werewolf"
     },
     {
         "juego": "Virus!",
@@ -729,7 +733,8 @@
         "categoria": "Gestión de Mano",
         "categoria2": "Draft",
         "categoria3": "Take That (Ataque)",
-        "se_jugar": "No"
+        "se_jugar": "No",
+        "expansion_de": "Virus!"
     }
 
 ]

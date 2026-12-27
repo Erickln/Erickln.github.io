@@ -205,6 +205,10 @@ function formatIdealBadge(game) {
     return `<span class="ideal-badge">★ Ideal para ${players}</span>`;
 }
 
+function formatExpansionBadge(game) {
+    return game.expansion_de ? `<span class="expansion-badge">Expansión de ${game.expansion_de}</span>` : '';
+}
+
 function formatCell(game, column, index) {
     if (column.category) {
         const category = game[column.field];
@@ -213,7 +217,7 @@ function formatCell(game, column, index) {
     switch (column.field) {
         case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
         case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail" loading="lazy">`;
-        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>${formatIdealBadge(game)}`;
+        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>${formatExpansionBadge(game)}${formatIdealBadge(game)}`;
         case 'complejidad': return formatComplexity(game.complejidad);
         default: return game[column.field];
     }
@@ -245,6 +249,7 @@ function formatCard(game) {
                 <img src="${game.imagen}" alt="" class="card-image" loading="lazy">
                 <div class="card-info">
                     <strong class="card-title">${game.juego}</strong>
+                    ${formatExpansionBadge(game)}
                     ${formatIdealBadge(game)}
                     <span class="card-facts">
                         <span>👥 ${formatRange(game.minplayers, game.maxplayers)}</span>
@@ -277,7 +282,7 @@ function renderTable() {
     
     tbody.innerHTML = '';
     renderCards();
-    document.getElementById('btn-random').disabled = filteredGames.length === 0;
+    document.getElementById('btn-random').disabled = playableAlone(filteredGames).length === 0;
     
     if (filteredGames.length === 0) {
         noResults.style.display = 'block';
@@ -829,10 +834,11 @@ const randomModal = document.getElementById('random-modal');
 let lastPick = null;
 
 function pickRandomGame() {
+    const playable = playableAlone(filteredGames);
     // Evitar repetir el anterior cuando hay más de una opción
-    const candidates = filteredGames.length > 1
-        ? filteredGames.filter(game => game !== lastPick)
-        : filteredGames;
+    const candidates = playable.length > 1
+        ? playable.filter(game => game !== lastPick)
+        : playable;
     if (candidates.length === 0) return;
     
     lastPick = candidates[Math.floor(Math.random() * candidates.length)];
@@ -841,7 +847,7 @@ function pickRandomGame() {
     container.querySelector('details').open = true;
     
     const again = document.getElementById('btn-random-again');
-    again.disabled = filteredGames.length < 2;
+    again.disabled = playable.length < 2;
     randomModal.style.display = 'flex';
     again.focus();
 }

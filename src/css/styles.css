@@ -182,6 +182,17 @@ label[for="filter-time"] {
     white-space: nowrap;
 }
 
+.expansion-badge {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #90caf9;
+}
+
+.card .expansion-badge {
+    margin-top: 0;
+}
+
 .filter-input {
     width: 100%;
     padding: 8px;

@@ -29,7 +29,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 - "¿Cuánto tiempo tenemos?" muestra los juegos cuya partida más larga cabe en ese tiempo
 - Complejidad y rank con operadores configurables (≥, ≤, =)
 - Búsqueda por nombre (sin importar acentos ni mayúsculas) y opción "Solo los que sé jugar"
-- "Elegir al azar" escoge un juego entre los que pasan los filtros
+- "Elegir al azar" escoge un juego entre los que pasan los filtros; las expansiones se marcan como tales y no salen al azar
 - Sliders intuitivos para ajustar valores
 - Filtro por categoría de juego
 - Botón para limpiar todos los filtros
@@ -128,7 +128,8 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
     "categoria": "Categoría principal",
     "categoria2": "Categoría secundaria",
     "categoria3": "Categoría terciaria",
-    "se_jugar": "Sí / No"
+    "se_jugar": "Sí / No",
+    "expansion_de": "Solo en expansiones: nombre exacto del juego base"
 }
 ```
 

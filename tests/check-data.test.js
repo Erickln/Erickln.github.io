@@ -50,6 +50,12 @@ test('detecta valores mal escritos o faltantes', () => {
     assertProblem([game({ trata: ' ' })], /falta "trata"/);
 });
 
+test('una expansión debe apuntar a un juego base de la lista', () => {
+    const expansion = other({ expansion_de: 'Dune: Imperium – Uprising' });
+    assert.deepStrictEqual(checkData([game(), expansion], categories), []);
+    assertProblem([game(), other({ expansion_de: 'Dune' })], /expansion_de/);
+});
+
 test('detecta categorías sin descripción', () => {
     assertProblem([game({ categoria2: 'Draft' })], /Draft/);
 });

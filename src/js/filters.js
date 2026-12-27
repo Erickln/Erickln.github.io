@@ -50,6 +50,11 @@ function matchesFilters(game, filters, categoryFields) {
     );
 }
 
+// Las expansiones no se pueden jugar solas
+function playableAlone(list) {
+    return list.filter(game => !game.expansion_de);
+}
+
 // Ordena la lista en su lugar. Los valores N/A quedan al final en ambas direcciones.
 function sortGames(list, field, { ascending = true, numeric = false } = {}) {
     return list.sort((a, b) => {
@@ -83,5 +88,5 @@ function sortGames(list, field, { ascending = true, numeric = false } = {}) {
 
 // Para las pruebas en Node; en el navegador las funciones quedan globales
 if (typeof module !== 'undefined') {
-    module.exports = { normalizeText, compareValues, fitsPlayers, matchesFilters, sortGames };
+    module.exports = { normalizeText, compareValues, fitsPlayers, matchesFilters, playableAlone, sortGames };
 }

@@ -125,12 +125,21 @@ function checkGame(game, label, categories) {
     return problems;
 }
 
+// "expansion_de" debe nombrar un juego base que exista en la lista
+function findBrokenExpansions(games) {
+    const baseGames = new Set(games.filter(game => !game.expansion_de).map(game => game.juego));
+    return games
+        .filter(game => game.expansion_de && !baseGames.has(game.expansion_de))
+        .map(game => `${game.juego}: "expansion_de" apunta a "${game.expansion_de}", que no es un juego base de la lista`);
+}
+
 // Devuelve la lista de problemas; vacía si todo está bien
 function checkData(games, categories) {
     if (!Array.isArray(games)) return ['games.json debe ser una lista de juegos'];
     return [
         ...games.flatMap((game, i) => checkGame(game, game.juego || `Juego #${i + 1}`, categories)),
-        ...findDuplicates(games)
+        ...findDuplicates(games),
+        ...findBrokenExpansions(games)
     ];
 }
 
