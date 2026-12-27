@@ -25,7 +25,9 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 ## ✨ Características
 
 ### 🔍 Sistema de Filtros Avanzados
-- Filtros numéricos con operadores configurables (≥, ≤, =)
+- "¿Cuántos somos?" muestra los juegos que admiten ese número y marca con ★ aquellos donde es el recomendado
+- "¿Cuánto tiempo tenemos?" muestra los juegos cuya partida más larga cabe en ese tiempo
+- Complejidad y rank con operadores configurables (≥, ≤, =)
 - Sliders intuitivos para ajustar valores
 - Filtro por categoría de juego
 - Botón para limpiar todos los filtros
@@ -88,8 +90,8 @@ python3 -m http.server 8000
 Abrir `index.html` con doble clic no funciona, porque el navegador no permite leer los archivos de `data/`.
 
 ### Cómo usar los filtros:
-1. Ajusta los valores usando los campos numéricos o sliders
-2. Cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
+1. Escribe cuántos son y cuántos minutos tienen, o usa los sliders
+2. En complejidad y rank, cambia el operador de comparación (≥, ≤, =) haciendo clic en el botón
 3. Selecciona una categoría del menú desplegable
 4. Los resultados se actualizan automáticamente
 

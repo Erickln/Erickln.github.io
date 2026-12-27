@@ -196,12 +196,19 @@ function formatComplexity(value) {
     return isNaN(parseFloat(value)) ? value : parseFloat(value).toFixed(1);
 }
 
+// Marca los juegos cuyo número recomendado coincide con el elegido
+function formatIdealBadge(game) {
+    const players = getSelectedPlayers();
+    if (players === null || parseFloat(game.recomm_players) !== players) return '';
+    return `<span class="ideal-badge">★ Ideal para ${players}</span>`;
+}
+
 function formatCell(game, column, index) {
     if (column.category) return formatCategory(game[column.field]);
     switch (column.field) {
         case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
         case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail">`;
-        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>`;
+        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>${formatIdealBadge(game)}`;
         case 'complejidad': return formatComplexity(game.complejidad);
         default: return game[column.field];
     }
@@ -319,38 +326,34 @@ function compareValues(gameValue, filterValue, operator) {
     }
 }
 
+// Número de jugadores elegido, o null si no se ha elegido
+function getSelectedPlayers() {
+    const players = parseFloat(document.getElementById('filter-players').value);
+    return isNaN(players) ? null : players;
+}
+
+function fitsPlayers(game, players) {
+    const min = parseFloat(game.minplayers);
+    // "10+" significa sin límite superior
+    const max = String(game.maxplayers).endsWith('+') ? Infinity : parseFloat(game.maxplayers);
+    return (isNaN(min) || players >= min) && (isNaN(max) || players <= max);
+}
+
 // Aplicar filtros
 function applyFilters() {
-    const filters = {
-        rank: document.getElementById('filter-rank').value,
-        rankOp: document.getElementById('filter-rank-op').dataset.value,
-        complejidad: document.getElementById('filter-complejidad').value,
-        complejidadOp: document.getElementById('filter-complejidad-op').dataset.value,
-        minplayers: document.getElementById('filter-minplayers').value,
-        minplayersOp: document.getElementById('filter-minplayers-op').dataset.value,
-        maxplayers: document.getElementById('filter-maxplayers').value,
-        maxplayersOp: document.getElementById('filter-maxplayers-op').dataset.value,
-        maxplaytime: document.getElementById('filter-maxplaytime').value,
-        maxplaytimeOp: document.getElementById('filter-maxplaytime-op').dataset.value,
-        categoria: document.getElementById('filter-categoria').value.toLowerCase()
-    };
+    const value = id => document.getElementById(id).value;
+    const operator = id => document.getElementById(id).dataset.value;
+    const players = getSelectedPlayers();
+    const category = value('filter-categoria').toLowerCase();
     
-    filteredGames = games.filter(game => {
-        // Para categoría, buscar en las 3 columnas
-        const matchesCategory = filters.categoria === '' || CATEGORY_FIELDS.some(field => {
-            const categoryValue = (game[field] || '').toLowerCase();
-            return categoryValue === filters.categoria;
-        });
-        
-        return (
-            compareValues(game.rank, filters.rank, filters.rankOp) &&
-            compareValues(game.complejidad, filters.complejidad, filters.complejidadOp) &&
-            compareValues(game.minplayers, filters.minplayers, filters.minplayersOp) &&
-            compareValues(game.maxplayers, filters.maxplayers, filters.maxplayersOp) &&
-            compareValues(game.maxplaytime, filters.maxplaytime, filters.maxplaytimeOp) &&
-            matchesCategory
-        );
-    });
+    filteredGames = games.filter(game =>
+        (players === null || fitsPlayers(game, players)) &&
+        compareValues(game.maxplaytime, value('filter-time'), '<=') &&
+        compareValues(game.complejidad, value('filter-complejidad'), operator('filter-complejidad-op')) &&
+        compareValues(game.rank, value('filter-rank'), operator('filter-rank-op')) &&
+        // La categoría puede estar en cualquiera de las tres columnas
+        (category === '' || CATEGORY_FIELDS.some(field => (game[field] || '').toLowerCase() === category))
+    );
     
     sortFilteredGames();
     renderTable();
@@ -358,12 +361,9 @@ function applyFilters() {
 
 // Limpiar filtros
 function clearFilters() {
-    document.getElementById('filter-rank').value = '';
-    document.getElementById('filter-complejidad').value = '';
-    document.getElementById('filter-minplayers').value = '';
-    document.getElementById('filter-maxplayers').value = '';
-    document.getElementById('filter-maxplaytime').value = '';
-    document.getElementById('filter-categoria').value = '';
+    document.querySelectorAll('.filter-input').forEach(input => {
+        input.value = '';
+    });
     
     // Restaurar el operador por defecto de cada filtro
     document.querySelectorAll('.filter-operator').forEach(button => {
@@ -403,20 +403,22 @@ function cycleOperator(button) {
 // Posición sin filtrar: el extremo derecho para ≤, el izquierdo para ≥ y =
 function resetSlider(slider) {
     const inputId = slider.dataset.target;
-    const operator = document.getElementById(`${inputId}-op`).dataset.value;
+    const button = document.getElementById(`${inputId}-op`);
+    const operator = button ? button.dataset.value : slider.dataset.operator;
     slider.value = operator === '<=' ? slider.max : slider.min;
-    document.getElementById(inputId).placeholder = slider.value;
+    // Los filtros sin botón de operador conservan el texto "Cualquiera"
+    if (button) document.getElementById(inputId).placeholder = slider.value;
 }
 
 // Calcular rangos de sliders desde los datos
 function calculateSliderRanges() {
     document.querySelectorAll('.filter-slider').forEach(slider => {
-        const field = slider.dataset.target.replace('filter-', '');
+        const fields = (slider.dataset.fields || slider.dataset.target.replace('filter-', '')).split(' ');
         const step = Number(slider.getAttribute('step') || 1);
         
         // Obtener valores numéricos válidos
         const values = games
-            .map(g => parseFloat(g[field]))
+            .flatMap(g => fields.map(field => parseFloat(g[field])))
             .filter(v => !isNaN(v));
         
         if (values.length === 0) return;

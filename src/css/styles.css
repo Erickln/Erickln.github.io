@@ -155,6 +155,19 @@ h2 {
     gap: 8px;
 }
 
+.filter-group-wide {
+    grid-column: span 2;
+}
+
+.ideal-badge {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffd54f;
+    white-space: nowrap;
+}
+
 .filter-input {
     width: 100%;
     padding: 8px;
@@ -700,6 +713,10 @@ td[data-category]:hover {
     .filters {
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
+    }
+    
+    .filter-group-wide {
+        grid-column: auto;
     }
     
     .btn-clear {

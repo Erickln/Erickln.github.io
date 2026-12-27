@@ -18,7 +18,7 @@
             <div class="instructions-content">
                 <h3>📋 Instrucciones de Uso</h3>
                 <ul>
-                    <li><strong>🔍 Filtros:</strong> Usa los filtros para buscar juegos por rank, complejidad, número de jugadores, tiempo de juego o categoría.</li>
+                    <li><strong>🔍 Filtros:</strong> Escribe cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, rank o categoría. La ★ marca los juegos ideales para ese número de jugadores.</li>
                     <li><strong>🔢 Operadores:</strong> Presiona los botones (≥, ≤, =) para cambiar el tipo de comparación.</li>
                     <li><strong>📊 Ordenar:</strong> Toca cualquier encabezado de columna con ↕ para ordenar la tabla.</li>
                     <li><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
@@ -34,12 +34,14 @@
             <h2>Filtros</h2>
             <div class="filters">
                 <div class="filter-group">
-                    <label>Rank</label>
-                    <div class="filter-row">
-                        <button type="button" id="filter-rank-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
-                        <input type="number" id="filter-rank" placeholder="Valor" class="filter-input">
-                    </div>
-                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank">
+                    <label for="filter-players">¿Cuántos somos?</label>
+                    <input type="number" min="1" inputmode="numeric" id="filter-players" placeholder="Cualquiera" class="filter-input">
+                    <input type="range" id="slider-players" class="filter-slider" data-target="filter-players" data-fields="minplayers maxplayers" data-operator=">=">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-time">¿Cuánto tiempo tenemos? (min)</label>
+                    <input type="number" min="1" inputmode="numeric" id="filter-time" placeholder="Cualquiera" class="filter-input">
+                    <input type="range" id="slider-time" class="filter-slider" data-target="filter-time" data-fields="maxplaytime" data-operator="<=">
                 </div>
                 <div class="filter-group">
                     <label>Complejidad</label>
@@ -50,30 +52,14 @@
                     <input type="range" id="slider-complejidad" class="filter-slider" data-target="filter-complejidad" step="0.1" data-min="1">
                 </div>
                 <div class="filter-group">
-                    <label>Min Jugadores</label>
+                    <label>Rank</label>
                     <div class="filter-row">
-                        <button type="button" id="filter-minplayers-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
-                        <input type="number" id="filter-minplayers" placeholder="Valor" class="filter-input">
+                        <button type="button" id="filter-rank-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
+                        <input type="number" id="filter-rank" placeholder="Valor" class="filter-input">
                     </div>
-                    <input type="range" id="slider-minplayers" class="filter-slider" data-target="filter-minplayers">
+                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank">
                 </div>
-                <div class="filter-group">
-                    <label>Max Jugadores</label>
-                    <div class="filter-row">
-                        <button type="button" id="filter-maxplayers-op" class="filter-operator op-gte" data-value=">=" data-default=">=">≥</button>
-                        <input type="number" id="filter-maxplayers" placeholder="Valor" class="filter-input">
-                    </div>
-                    <input type="range" id="slider-maxplayers" class="filter-slider" data-target="filter-maxplayers">
-                </div>
-                <div class="filter-group">
-                    <label>Max Tiempo</label>
-                    <div class="filter-row">
-                        <button type="button" id="filter-maxplaytime-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
-                        <input type="number" id="filter-maxplaytime" placeholder="Valor" class="filter-input">
-                    </div>
-                    <input type="range" id="slider-maxplaytime" class="filter-slider" data-target="filter-maxplaytime">
-                </div>
-                <div class="filter-group">
+                <div class="filter-group filter-group-wide">
                     <label>Categoría <button type="button" id="btn-category-help" class="btn-help">ℹ️</button></label>
                     <select id="filter-categoria" class="filter-input filter-full">
                         <option value="">Todas las categorías</option>
