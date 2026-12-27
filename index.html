@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Colección de Juegos de Mesa</title>
+    <meta name="description" content="¿Qué jugamos hoy? Filtra la colección por jugadores y tiempo, o deja que el azar elija.">
+    <meta property="og:title" content="Colección de Juegos de Mesa">
+    <meta property="og:description" content="¿Qué jugamos hoy? Filtra la colección por jugadores y tiempo, o deja que el azar elija.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎲%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
@@ -17,13 +23,13 @@
             <div class="instructions-content">
                 <h3>📋 Instrucciones de Uso</h3>
                 <ul>
-                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, rank o categoría<span class="mobile-only"> en "Más filtros"</span>. La ★ marca los juegos ideales para ese número de jugadores.</li>
+                    <li><strong>🔍 Filtros:</strong> Elige cuántos son y cuánto tiempo tienen. También puedes filtrar por complejidad, ranking o categoría<span class="mobile-only"> en "Más filtros"</span>. La ★ marca los juegos ideales para ese número de jugadores.</li>
                     <li><strong>🔢 Operadores:</strong> Presiona los botones (≥, ≤, =) para cambiar el tipo de comparación.</li>
                     <li><strong>🔎 Buscar:</strong> Escribe parte del nombre, o marca "Solo los que sé jugar".</li>
                     <li><strong>🎲 Al azar:</strong> "Elegir al azar" escoge un juego entre los que pasan tus filtros (las expansiones no cuentan).</li>
                     <li class="desktop-only"><strong>📊 Ordenar:</strong> Toca cualquier encabezado de columna con ↕ para ordenar la tabla.</li>
                     <li class="mobile-only"><strong>📊 Ordenar:</strong> Elige un campo en "Ordenar por" y usa la flecha para invertir el orden.</li>
-                    <li class="mobile-only"><strong>🃏 Detalles:</strong> Toca un juego para ver de qué trata, sus categorías y su rank.</li>
+                    <li class="mobile-only"><strong>🃏 Detalles:</strong> Toca un juego para ver de qué trata, sus categorías y enlaces para aprender a jugar.</li>
                     <li class="desktop-only"><strong>⚙️ Columnas:</strong> Oculta o muestra columnas según tu preferencia.</li>
                     <li class="desktop-only"><strong>❄️ Congelar:</strong> Fija columnas a la izquierda para que no se muevan al desplazarte.</li>
                     <li><strong>🎨 Colores:</strong> Los colores van de verde (mejor) a rojo (peor) según cada métrica.</li>
@@ -80,12 +86,12 @@
                     <input type="range" id="slider-complejidad" class="filter-slider" data-target="filter-complejidad" aria-label="Deslizador de complejidad" step="0.1" data-min="1">
                 </div>
                 <div class="filter-group filter-extra">
-                    <label for="filter-rank">Rank</label>
+                    <label for="filter-rank">Ranking</label>
                     <div class="filter-row">
-                        <button type="button" id="filter-rank-op" data-name="Rank" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
+                        <button type="button" id="filter-rank-op" data-name="Ranking" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
                         <input type="number" id="filter-rank" placeholder="Valor" class="filter-input">
                     </div>
-                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank" aria-label="Deslizador de rank">
+                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank" aria-label="Deslizador de ranking">
                 </div>
                 <div class="filter-group filter-group-wide filter-extra">
                     <div class="filter-label-row">
