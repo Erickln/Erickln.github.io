@@ -36,6 +36,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 
 ### 📊 Tabla Interactiva
 - **Ordenamiento**: Clic en cualquier columna para ordenar ascendente/descendente
+- **Encabezado fijo**: la tabla se desplaza en su propia área y los títulos quedan a la vista
 - **Columnas personalizables**: Oculta/muestra las columnas que necesites
 - **Congelación de columnas**: Fija columnas a la izquierda para facilitar el scroll horizontal
 - **Código de colores**: Visualización por gradiente (verde → amarillo → rojo) según métricas

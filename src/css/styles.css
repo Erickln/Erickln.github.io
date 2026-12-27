@@ -517,7 +517,9 @@ thead th.frozen {
 }
 
 .table-container {
-    overflow-x: auto;
+    /* La tabla se desplaza dentro de su propia área, así el encabezado se queda visible */
+    overflow: auto;
+    max-height: calc(100vh - 16px);
     -webkit-overflow-scrolling: touch;
     margin: 0 -10px;
     padding: 0 10px;
@@ -526,6 +528,7 @@ thead th.frozen {
 }
 
 .table-container::-webkit-scrollbar {
+    width: 8px;
     height: 8px;
 }
 
@@ -551,7 +554,7 @@ thead {
     background-color: var(--accent-color);
     color: white;
     position: sticky;
-    top: 0;
+    top: -1px; /* tapa la línea de 1px por donde asomaban las filas */
     z-index: 10;
 }
 
