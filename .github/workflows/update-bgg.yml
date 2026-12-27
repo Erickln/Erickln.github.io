@@ -1,0 +1,61 @@
+name: Actualizar datos de BoardGameGeek
+
+on:
+  schedule:
+    - cron: '17 12 * * 1' # lunes, 12:17 UTC
+  workflow_dispatch: # botón "Run workflow" en la pestaña Actions
+
+permissions:
+  contents: write # guardar los cambios
+  pages: write # pedir que se publique la página
+
+concurrency: update-bgg
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.BGG_TOKEN != '' }}
+    steps:
+      - name: Avisar si falta el token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::Falta el secreto BGG_TOKEN; no se actualiza nada."
+      - uses: actions/checkout@v7
+        if: env.HAS_TOKEN == 'true'
+        with:
+          fetch-depth: 0 # el historial dice a nombre de quién guardar
+      - uses: actions/setup-node@v7
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: lts/*
+      - name: Consultar BoardGameGeek
+        if: env.HAS_TOKEN == 'true'
+        env:
+          BGG_TOKEN: ${{ secrets.BGG_TOKEN }}
+        run: node scripts/update-bgg.js
+      - name: Revisar datos y pruebas
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          node scripts/check-data.js
+          node --test
+      - name: Guardar los cambios a nombre del dueño del repositorio
+        id: commit
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          if git diff --quiet -- data/games.json; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          # Mismo nombre y correo que su último commit
+          owner="^$GITHUB_REPOSITORY_OWNER <"
+          git config user.name "$(git log -1 --author="$owner" --format=%an)"
+          git config user.email "$(git log -1 --author="$owner" --format=%ae)"
+          git commit -m "Update BoardGameGeek rankings and ratings" data/games.json
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Un push hecho por una Action no publica GitHub Pages por sí solo
+      - name: Publicar la página
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

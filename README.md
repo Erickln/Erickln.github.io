@@ -78,7 +78,9 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   └── js/
 │       ├── filters.js      # Lógica de filtros y orden (también la usan las pruebas)
 │       └── app.js          # Interfaz: tabla, tarjetas y controles
-├── scripts/check-data.js   # Revisión de los datos
+├── scripts/
+│   ├── check-data.js       # Revisión de los datos
+│   └── update-bgg.js       # Actualización desde BoardGameGeek
 ├── tests/                  # Pruebas (node --test)
 ├── data/
 │   ├── games.json             # Base de datos de juegos (array JSON)
@@ -139,6 +141,19 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 El `bgg_id` es el número que aparece en la dirección de la página del juego: en `boardgamegeek.com/boardgame/266192/wingspan` es `266192`.
 
 Las descripciones de las categorías están en `data/categories.json`. Las columnas de la tabla se definen en `COLUMNS`, al inicio de `src/js/app.js`.
+
+## 🔄 Actualización desde BoardGameGeek
+
+Cada lunes, GitHub Actions (`.github/workflows/update-bgg.yml`) consulta BoardGameGeek y actualiza `rank`, `complejidad` y `calificacion`. Si algo cambió, lo guarda en un commit a tu nombre y vuelve a publicar la página. Los demás campos no se tocan. Para un juego nuevo basta poner su `bgg_id` y dejar esos tres campos como `""` (la revisión los marcará hasta que corra la actualización).
+
+Para activarlo, una sola vez:
+
+1. Registra una aplicación no comercial en https://boardgamegeek.com/applications y espera a que la aprueben
+2. Crea un token para esa aplicación
+3. En GitHub, ve a **Settings → Secrets and variables → Actions** y agrega un secreto llamado `BGG_TOKEN` con el token. No lo pongas en ningún archivo del repositorio
+4. Para probarlo sin esperar al lunes: pestaña **Actions** → **Actualizar datos de BoardGameGeek** → **Run workflow**
+
+Sin el secreto, el proceso termina sin hacer nada. Los horarios solo corren desde la rama principal. BoardGameGeek pide que las páginas públicas que usan su API muestren el logo "Powered by BGG" enlazado a su sitio; todavía falta agregarlo.
 
 ## ✅ Revisar los datos
 
