@@ -220,11 +220,6 @@ function formatRange(min, max) {
     return min === max ? `${min}` : `${min}–${max}`;
 }
 
-// Minúsculas y sin acentos, para comparar texto escrito a mano
-function normalizeText(value) {
-    return (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-}
-
 function formatStatus(value) {
     const normalized = normalizeText(value);
     if (normalized === 'si') return 'Sé jugarlo';
@@ -321,38 +316,9 @@ function sortTable(field) {
 
 // Aplicar el orden actual sin cambiarlo
 function sortFilteredGames() {
-    const { field } = currentSort;
+    const { field, ascending } = currentSort;
     if (!field) return;
-    
-    const isNumeric = NUMERIC_FIELDS.includes(field);
-    
-    filteredGames.sort((a, b) => {
-        let valA = a[field];
-        let valB = b[field];
-        
-        // N/A siempre al final
-        const aIsNA = valA === 'N/A' || valA === '' || valA === null || valA === undefined;
-        const bIsNA = valB === 'N/A' || valB === '' || valB === null || valB === undefined;
-        
-        if (aIsNA && bIsNA) return 0;
-        if (aIsNA) return 1;  // A va al final
-        if (bIsNA) return -1; // B va al final
-        
-        if (isNumeric) {
-            valA = parseFloat(valA);
-            valB = parseFloat(valB);
-            // Si después de parsear es NaN, tratar como N/A
-            if (isNaN(valA)) return 1;
-            if (isNaN(valB)) return -1;
-        } else {
-            valA = (valA || '').toLowerCase();
-            valB = (valB || '').toLowerCase();
-        }
-        
-        if (valA < valB) return currentSort.ascending ? -1 : 1;
-        if (valA > valB) return currentSort.ascending ? 1 : -1;
-        return 0;
-    });
+    sortGames(filteredGames, field, { ascending, numeric: NUMERIC_FIELDS.includes(field) });
 }
 
 // Actualizar indicadores de ordenamiento
@@ -373,35 +339,10 @@ function updateSortIndicators(activeField) {
     });
 }
 
-// Función para comparar valores numéricos según operador
-function compareValues(gameValue, filterValue, operator) {
-    if (filterValue === '') return true;
-    const numFilter = parseFloat(filterValue);
-    if (isNaN(numFilter)) return true;
-    
-    const numGame = parseFloat(gameValue);
-    // Si el valor del juego no es numérico (N/A, etc.), mostrarlo igual
-    if (isNaN(numGame)) return true;
-    
-    switch (operator) {
-        case '>=': return numGame >= numFilter;
-        case '<=': return numGame <= numFilter;
-        case '=': return numGame === numFilter;
-        default: return true;
-    }
-}
-
 // Número de jugadores elegido, o null si no se ha elegido
 function getSelectedPlayers() {
     const players = parseFloat(document.getElementById('filter-players').value);
     return isNaN(players) ? null : players;
-}
-
-function fitsPlayers(game, players) {
-    const min = parseFloat(game.minplayers);
-    // "10+" significa sin límite superior
-    const max = String(game.maxplayers).endsWith('+') ? Infinity : parseFloat(game.maxplayers);
-    return (isNaN(min) || players >= min) && (isNaN(max) || players <= max);
 }
 
 // El botón "Más filtros" indica cuántos filtros ocultos están en uso
@@ -418,21 +359,19 @@ function updateExtraFiltersButton() {
 function applyFilters() {
     const value = id => document.getElementById(id).value;
     const operator = id => document.getElementById(id).dataset.value;
-    const players = getSelectedPlayers();
-    const category = value('filter-categoria').toLowerCase();
-    const search = normalizeText(value('filter-search'));
-    const onlyKnown = document.getElementById('filter-known').checked;
+    const filters = {
+        search: value('filter-search'),
+        onlyKnown: document.getElementById('filter-known').checked,
+        players: getSelectedPlayers(),
+        time: value('filter-time'),
+        complejidad: value('filter-complejidad'),
+        complejidadOp: operator('filter-complejidad-op'),
+        rank: value('filter-rank'),
+        rankOp: operator('filter-rank-op'),
+        category: value('filter-categoria')
+    };
     
-    filteredGames = games.filter(game =>
-        normalizeText(game.juego).includes(search) &&
-        (!onlyKnown || normalizeText(game.se_jugar) === 'si') &&
-        (players === null || fitsPlayers(game, players)) &&
-        compareValues(game.maxplaytime, value('filter-time'), '<=') &&
-        compareValues(game.complejidad, value('filter-complejidad'), operator('filter-complejidad-op')) &&
-        compareValues(game.rank, value('filter-rank'), operator('filter-rank-op')) &&
-        // La categoría puede estar en cualquiera de las tres columnas
-        (category === '' || CATEGORY_FIELDS.some(field => (game[field] || '').toLowerCase() === category))
-    );
+    filteredGames = games.filter(game => matchesFilters(game, filters, CATEGORY_FIELDS));
     
     updateExtraFiltersButton();
     sortFilteredGames();

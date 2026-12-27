@@ -73,7 +73,9 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   ├── css/
 │   │   └── styles.css      # Estilos y diseño responsivo
 │   └── js/
-│       └── app.js          # Lógica de filtros, ordenamiento y renderizado
+│       ├── filters.js      # Lógica de filtros y orden (también la usan las pruebas)
+│       └── app.js          # Interfaz: tabla, tarjetas y controles
+├── tests/                  # Pruebas (node --test)
 ├── data/
 │   ├── games.json             # Base de datos de juegos (array JSON)
 │   └── categories.json        # Descripciones de categorías
