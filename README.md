@@ -79,8 +79,14 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 
 ## 🚀 Uso
 
-1. Abre el archivo `index.html` en cualquier navegador moderno
-2. O visita la página desplegada en GitHub Pages
+1. Visita la página desplegada en GitHub Pages
+2. Para probarla en local, levanta un servidor web en la carpeta del proyecto y abre http://localhost:8000:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abrir `index.html` con doble clic no funciona, porque el navegador no permite leer los archivos de `data/`.
 
 ### Cómo usar los filtros:
 1. Ajusta los valores usando los campos numéricos o sliders
@@ -126,8 +132,7 @@ Para crear tu propia colección sin perder esta base:
 1. Copia `data/collection-config.json` y úsalo como plantilla para cambiar el nombre de la colección, las columnas visibles, los labels y los filtros.
 2. Edita `data/games.json` para reemplazar o ampliar la lista de juegos.
 3. Edita `data/categories.json` para cambiar o ampliar las descripciones de categorías.
-4. Si abres `index.html` directamente, la aplicación seguirá funcionando porque el cargador usa un fallback interno cuando no puede leer el archivo de configuración.
-5. Si sirves el proyecto por HTTP, la app usa `data/collection-config.json` como fuente editable principal.
+4. La app lee los tres archivos de `data/` por HTTP. Si falta `collection-config.json`, usa la configuración interna de respaldo.
 
 ### Qué puedes cambiar sin romper el preset
 

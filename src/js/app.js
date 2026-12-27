@@ -493,40 +493,11 @@ function calculateSliderRanges() {
 }
 
 async function loadJsonResource(url) {
-    const inlineId = url === 'data/games.json' ? 'games-data' : url === 'data/categories.json' ? 'categories-data' : null;
-    if (inlineId) {
-        const inlineScript = document.getElementById(inlineId);
-        if (inlineScript && inlineScript.textContent.trim()) {
-            return JSON.parse(inlineScript.textContent);
-        }
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
     }
-
-    if (window.location.protocol !== 'file:') {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-        return response.json();
-    }
-
-    return new Promise((resolve, reject) => {
-        const request = new XMLHttpRequest();
-        request.open('GET', url, true);
-        request.overrideMimeType('application/json');
-        request.onload = () => {
-            if (request.status === 0 || (request.status >= 200 && request.status < 300)) {
-                try {
-                    resolve(JSON.parse(request.responseText));
-                } catch (error) {
-                    reject(error);
-                }
-            } else {
-                reject(new Error(`HTTP ${request.status}`));
-            }
-        };
-        request.onerror = () => reject(new Error('Network error'));
-        request.send();
-    });
+    return response.json();
 }
 
 async function loadGames() {
@@ -968,6 +939,7 @@ async function loadCategoryDescriptions() {
     } catch (error) {
         console.error('No se pudieron cargar los juegos:', error);
         games = [];
+        document.getElementById('no-results').textContent = 'No se pudieron cargar los juegos. Recarga la página.';
     }
 
     hiddenColumns = new Set(getActiveCollectionConfig().defaultHiddenColumns || defaultCollectionConfig.defaultHiddenColumns);

@@ -206,19 +206,19 @@
     {
         "juego": "Dune: Imperium – Uprising",
         "imagen": "https://cf.geekdo-images.com/UVUkjMV_Q2paVUIUP30Vvw__square@2x/img/RtiFwvR-tHr93OXwocJCd2qULAU=/150x150/filters:strip_icc()/pic7664424.jpg",
-        "rank": "5",
-        "complejidad": "3.520",
-        "trata": "Secuela independiente de Dune: Imperium que añade gusanos de arena, espías y conflicto directo. Tensión constante en Arrakis.",
-        "calificacion": "8.701",
+        "rank": "4",
+        "complejidad": "3.54",
+        "trata": "Equilibra el poderío militar y la intriga política en Arrakis mediante construcción de mazos y colocación de trabajadores, sumando espías, contratos y gusanos de arena.",
+        "calificacion": "8.7",
         "recomm_players": "4",
         "maxplayers": "6",
-        "minplaytime": "60",
-        "maxplaytime": "160",
-        "minplayers": "1",
+        "minplaytime": "90",
+        "maxplaytime": "180",
+        "minplayers": "2",
         "categoria": "Estrategia",
         "categoria2": "Colocación de Decks",
-        "categoria3": "Draft",
-        "se_jugar": "No"
+        "categoria3": "Colocación de Fichas",
+        "se_jugar": "Sí"
     },
     {
         "juego": "BANG! The Dice Game",
