@@ -199,6 +199,13 @@ label[for="filter-time"] {
     margin-top: 0;
 }
 
+/* Nombre del juego en la tabla: enlace a BoardGameGeek */
+.bgg-link {
+    color: inherit;
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 3px;
+}
+
 .filter-input {
     width: 100%;
     padding: 8px;
@@ -642,6 +649,18 @@ tbody tr:nth-child(even) {
     margin-bottom: 8px;
     font-size: 13px;
     color: var(--text-secondary);
+}
+
+.page-footer {
+    /* El margen inferior deja libre el botón de volver arriba */
+    padding: 16px 0 calc(64px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.page-footer a {
+    color: var(--accent-text);
 }
 
 .back-to-top {

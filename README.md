@@ -55,6 +55,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 - Modo oscuro por defecto
 - Interfaz táctil amigable
 - Contador de resultados (o resumen de la colección) y botón para volver arriba
+- Cada juego enlaza a su página en BoardGameGeek (el nombre en la tabla, un botón en la tarjeta)
 
 ### ℹ️ Información Adicional
 - Tooltips con descripción de categorías
@@ -116,6 +117,7 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 ```javascript
 {
     "juego": "Nombre del Juego",
+    "bgg_id": "Número en la dirección de su página en BGG, o N/A",
     "imagen": "URL de la imagen (150x150 recomendado)",
     "rank": "Posición en BGG",
     "complejidad": "1.000 - 5.000",
@@ -134,6 +136,8 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 }
 ```
 
+El `bgg_id` es el número que aparece en la dirección de la página del juego: en `boardgamegeek.com/boardgame/266192/wingspan` es `266192`.
+
 Las descripciones de las categorías están en `data/categories.json`. Las columnas de la tabla se definen en `COLUMNS`, al inicio de `src/js/app.js`.
 
 ## ✅ Revisar los datos
@@ -147,7 +151,7 @@ node --test                  # pruebas de filtros, orden y revisión de datos
 
 GitHub Actions corre ambos comandos en cada push (ver `.github/workflows/check.yml`). Un fallo aparece con una ✗ roja en GitHub, pero no detiene la publicación de la página.
 
-La revisión marca nombres repetidos o casi iguales, imágenes repetidas, rangos imposibles de jugadores o tiempo, valores mal escritos, categorías repetidas o sin descripción y expansiones sin juego base.
+La revisión marca nombres repetidos o casi iguales, imágenes o `bgg_id` repetidos, rangos imposibles de jugadores o tiempo, valores mal escritos, categorías repetidas o sin descripción y expansiones sin juego base.
 
 ## 🎮 Categorías Disponibles
 

@@ -217,7 +217,7 @@ function formatCell(game, column, index) {
     switch (column.field) {
         case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
         case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail" loading="lazy">`;
-        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>${formatExpansionBadge(game)}${formatIdealBadge(game)}`;
+        case 'juego': return `<a href="${bggUrl(game)}" class="bgg-link" title="Ver en BoardGameGeek" target="_blank" rel="noopener"><strong style="font-size: 1.2em">${game.juego}</strong></a>${formatExpansionBadge(game)}${formatIdealBadge(game)}`;
         case 'complejidad': return formatComplexity(game.complejidad);
         default: return game[column.field];
     }
@@ -234,14 +234,19 @@ function formatStatus(value) {
     return value || '';
 }
 
-// Enlaces de búsqueda: no hace falta guardar direcciones en los datos
+// Página del juego en BoardGameGeek; sin "bgg_id", una búsqueda por nombre
+function bggUrl(game) {
+    return Number(game.bgg_id) > 0
+        ? `https://boardgamegeek.com/boardgame/${game.bgg_id}`
+        : `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(game.juego)}`;
+}
+
 function formatLinks(game) {
     const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`como jugar ${game.juego}`)}`;
-    const bgg = `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(game.juego)}`;
     return `
         <div class="card-links">
             <a href="${video}" target="_blank" rel="noopener">▶ Cómo se juega</a>
-            <a href="${bgg}" target="_blank" rel="noopener">Ver en BoardGameGeek</a>
+            <a href="${bggUrl(game)}" target="_blank" rel="noopener">Ver en BoardGameGeek</a>
         </div>
     `;
 }

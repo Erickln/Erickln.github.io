@@ -69,6 +69,8 @@ function findDuplicates(games) {
                 problems.push(`Nombres casi iguales: "${other.juego}" y "${game.juego}"`);
             } else if (game.imagen && game.imagen === other.imagen) {
                 problems.push(`Misma imagen en "${other.juego}" y "${game.juego}"`);
+            } else if (Number(game.bgg_id) > 0 && game.bgg_id === other.bgg_id) {
+                problems.push(`Mismo "bgg_id" en "${other.juego}" y "${game.juego}"`);
             }
         });
     });
@@ -82,6 +84,11 @@ function checkGame(game, label, categories) {
     REQUIRED_TEXT.forEach(field => {
         if (!String(game[field] ?? '').trim()) report(`falta "${field}"`);
     });
+    
+    // "N/A" es para un juego que no está en BoardGameGeek
+    if (!/^([1-9]\d*|N\/A)$/.test(game.bgg_id ?? '')) {
+        report(`"bgg_id" debe ser el número de su página en BoardGameGeek o "N/A", no "${game.bgg_id ?? ''}"`);
+    }
     
     if (!['si', 'no'].includes(normalizeText(String(game.se_jugar ?? '')))) {
         report(`"se_jugar" debe ser "Sí" o "No", no "${game.se_jugar}"`);

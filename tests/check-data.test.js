@@ -8,9 +8,9 @@ const game = (overrides = {}) => ({
     juego: 'Dune: Imperium – Uprising', imagen: 'dune.jpg', trata: 'Arrakis.', rank: '5',
     complejidad: '3.5', calificacion: '8.7', recomm_players: '4', minplayers: '1', maxplayers: '6',
     minplaytime: '60', maxplaytime: '160', categoria: 'Estrategia', categoria2: '', categoria3: '',
-    se_jugar: 'No', ...overrides
+    se_jugar: 'No', bgg_id: '397598', ...overrides
 });
-const other = (overrides = {}) => game({ juego: 'Wingspan', imagen: 'wingspan.jpg', ...overrides });
+const other = (overrides = {}) => game({ juego: 'Wingspan', imagen: 'wingspan.jpg', bgg_id: '266192', ...overrides });
 
 function assertProblem(games, pattern) {
     const problems = checkData(games, categories);
@@ -33,7 +33,7 @@ test('detecta nombres repetidos, casi iguales e imágenes repetidas', () => {
 });
 
 test('las secuelas numeradas no cuentan como repetidas', () => {
-    const games = [other({ juego: 'Pandemic Legacy 1' }), other({ juego: 'Pandemic Legacy 2', imagen: 'x.jpg' })];
+    const games = [other({ juego: 'Pandemic Legacy 1' }), other({ juego: 'Pandemic Legacy 2', imagen: 'x.jpg', bgg_id: '1' })];
     assert.deepStrictEqual(checkData(games, categories), []);
 });
 
@@ -62,4 +62,12 @@ test('detecta una categoría repetida en el mismo juego', () => {
 
 test('detecta categorías sin descripción', () => {
     assertProblem([game({ categoria2: 'Draft' })], /Draft/);
+});
+
+test('exige un "bgg_id" válido y sin repetir', () => {
+    assertProblem([game({ bgg_id: undefined })], /bgg_id/);
+    assertProblem([game({ bgg_id: 'boardgame/397598' })], /bgg_id/);
+    assertProblem([game(), other({ bgg_id: '397598' })], /Mismo "bgg_id"/);
+    const unlisted = [game({ bgg_id: 'N/A' }), other({ bgg_id: 'N/A' })];
+    assert.deepStrictEqual(checkData(unlisted, categories), []);
 });
