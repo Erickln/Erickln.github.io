@@ -2,42 +2,29 @@ let games = [];
 let filteredGames = [];
 let currentSort = { field: null, ascending: true };
 let categoryDescriptions = {};
-let collectionConfig = null;
 
-const defaultCollectionConfig = {
-    collectionName: 'Colección de Juegos de Mesa',
-    defaultHiddenColumns: [6],
-    categoryFields: [
-        { field: 'categoria', label: 'Cat. Principal' },
-        { field: 'categoria2', label: 'Cat. Secundaria' },
-        { field: 'categoria3', label: 'Cat. Terciaria' }
-    ],
-    columns: [
-        { col: 0, field: '__index', label: '#', type: 'index', visible: true, freezeLabel: '#' },
-        { col: 1, field: 'imagen', label: 'Imagen', type: 'image', visible: true, freezeLabel: 'Imagen' },
-        { col: 2, field: 'juego', label: 'Juego', type: 'text', visible: true, freezeLabel: 'Juego', sortableField: 'juego' },
-        { col: 3, field: 'rank', label: 'Rank', type: 'number', visible: true, freezeLabel: 'Rank', sortableField: 'rank' },
-        { col: 4, field: 'complejidad', label: 'Complejidad', type: 'number', visible: true, freezeLabel: 'Complejidad', sortableField: 'complejidad' },
-        { col: 5, field: 'trata', label: '¿De qué trata?', type: 'text', visible: true, freezeLabel: '¿De qué trata?', sortableField: 'trata' },
-        { col: 6, field: 'calificacion', label: 'Calificación', type: 'number', visible: false, freezeLabel: 'Calificación', sortableField: 'calificacion' },
-        { col: 7, field: 'recomm_players', label: 'Recomm Players', type: 'number', visible: true, freezeLabel: 'Recomm Players', sortableField: 'recomm_players' },
-        { col: 8, field: 'maxplayers', label: 'Max Players', type: 'number', visible: true, freezeLabel: 'Max Players', sortableField: 'maxplayers' },
-        { col: 9, field: 'minplaytime', label: 'Min Playtime', type: 'number', visible: true, freezeLabel: 'Min Playtime', sortableField: 'minplaytime' },
-        { col: 10, field: 'maxplaytime', label: 'Max Playtime', type: 'number', visible: true, freezeLabel: 'Max Playtime', sortableField: 'maxplaytime' },
-        { col: 11, field: 'minplayers', label: 'Min Players', type: 'number', visible: true, freezeLabel: 'Min Players', sortableField: 'minplayers' },
-        { col: 12, field: 'categoria', label: 'Cat. Principal', type: 'category', visible: true, freezeLabel: 'Cat. Principal', sortableField: 'categoria' },
-        { col: 13, field: 'categoria2', label: 'Cat. Secundaria', type: 'category', visible: true, freezeLabel: 'Cat. Secundaria', sortableField: 'categoria2' },
-        { col: 14, field: 'categoria3', label: 'Cat. Terciaria', type: 'category', visible: true, freezeLabel: 'Cat. Terciaria', sortableField: 'categoria3' },
-        { col: 15, field: 'se_jugar', label: 'Sé jugarlo', type: 'status', visible: true, freezeLabel: 'Sé jugarlo', sortableField: 'se_jugar' }
-    ],
-    filters: [
-        { inputId: 'filter-rank', sliderId: 'slider-rank', operatorId: 'filter-rank-op', field: 'rank', type: 'number' },
-        { inputId: 'filter-complejidad', sliderId: 'slider-complejidad', operatorId: 'filter-complejidad-op', field: 'complejidad', type: 'number', minOverride: 1.0 },
-        { inputId: 'filter-minplayers', sliderId: 'slider-minplayers', operatorId: 'filter-minplayers-op', field: 'minplayers', type: 'number' },
-        { inputId: 'filter-maxplayers', sliderId: 'slider-maxplayers', operatorId: 'filter-maxplayers-op', field: 'maxplayers', type: 'number' },
-        { inputId: 'filter-maxplaytime', sliderId: 'slider-maxplaytime', operatorId: 'filter-maxplaytime-op', field: 'maxplaytime', type: 'number' }
-    ]
-};
+// Columnas de la tabla, en orden. De aquí salen los encabezados y los menús.
+const COLUMNS = [
+    { field: '__index', label: '#' },
+    { field: 'imagen', label: 'Imagen' },
+    { field: 'juego', label: 'Juego', sortable: true },
+    { field: 'rank', label: 'Rank', sortable: true, numeric: true },
+    { field: 'complejidad', label: 'Complejidad', sortable: true, numeric: true },
+    { field: 'trata', label: '¿De qué trata?', sortable: true, wide: true },
+    { field: 'calificacion', label: 'Calificación', sortable: true, numeric: true, hidden: true },
+    { field: 'recomm_players', label: 'Recomm Players', sortable: true, numeric: true },
+    { field: 'maxplayers', label: 'Max Players', sortable: true, numeric: true },
+    { field: 'minplaytime', label: 'Min Playtime', sortable: true, numeric: true },
+    { field: 'maxplaytime', label: 'Max Playtime', sortable: true, numeric: true },
+    { field: 'minplayers', label: 'Min Players', sortable: true, numeric: true },
+    { field: 'categoria', label: 'Cat. Principal', sortable: true, category: true },
+    { field: 'categoria2', label: 'Cat. Secundaria', sortable: true, category: true },
+    { field: 'categoria3', label: 'Cat. Terciaria', sortable: true, category: true },
+    { field: 'se_jugar', label: 'Sé jugarlo', sortable: true }
+];
+const NUMERIC_FIELDS = COLUMNS.filter(column => column.numeric).map(column => column.field);
+const CATEGORY_FIELDS = COLUMNS.filter(column => column.category).map(column => column.field);
+const FREEZABLE_COLUMNS = 7; // El menú de congelar llega hasta "Calificación"
 
 // Colores para categorías (se asignan dinámicamente)
 const categoryColors = {};
@@ -66,41 +53,6 @@ function getSeJugarColor(value) {
     if (normalized === 'sí' || normalized === 'si') return '#1b5e20'; // Verde oscuro - Sí
     if (normalized === 'no') return '#b71c1c'; // Rojo oscuro - No
     return '#e65100'; // Naranja oscuro - Otro valor
-}
-
-function cloneDefaultCollectionConfig() {
-    return JSON.parse(JSON.stringify(defaultCollectionConfig));
-}
-
-function getActiveCollectionConfig() {
-    return collectionConfig || defaultCollectionConfig;
-}
-
-function getCategoryFields() {
-    return getActiveCollectionConfig().categoryFields || defaultCollectionConfig.categoryFields;
-}
-
-function getColumnConfigs() {
-    return getActiveCollectionConfig().columns || defaultCollectionConfig.columns;
-}
-
-function getColumnConfigByIndex(colIndex) {
-    return getColumnConfigs().find(column => column.col === colIndex) || null;
-}
-
-function getNumericFields() {
-    return getColumnConfigs()
-        .filter(column => column.type === 'number' && column.field)
-        .map(column => column.field);
-}
-
-function getFilterConfigs() {
-    return getActiveCollectionConfig().filters || defaultCollectionConfig.filters;
-}
-
-function getConfigFieldLabel(fieldName, fallbackLabel = fieldName) {
-    const column = getColumnConfigs().find(columnConfig => columnConfig.field === fieldName);
-    return column?.label || fallbackLabel;
 }
 
 // Calcular percentiles para ignorar valores atípicos
@@ -184,10 +136,10 @@ function getGradientColor(value, min, max, invertir = false, mid = null) {
 // Calcular rangos para las columnas numéricas
 function calculateColorRanges() {
     const ranges = {};
-    const numericFields = getNumericFields();
+    const valuesOf = field => games.map(g => parseFloat(g[field])).filter(v => !isNaN(v));
     
     // Rank (menor es mejor - invertir)
-    const ranks = numericFields.includes('rank') ? games.map(g => parseFloat(g.rank)).filter(v => !isNaN(v)) : [];
+    const ranks = valuesOf('rank');
     ranges.rank = calculatePercentiles(ranks);
     ranges.rank.invertir = true;
     
@@ -195,7 +147,7 @@ function calculateColorRanges() {
     ranges.complejidad = { min: 1, mid: 2.5, max: 5, invertir: true };
     
     // Calificación (mayor es mejor)
-    const calificaciones = numericFields.includes('calificacion') ? games.map(g => parseFloat(g.calificacion)).filter(v => !isNaN(v)) : [];
+    const calificaciones = valuesOf('calificacion');
     ranges.calificacion = calculatePercentiles(calificaciones);
     ranges.calificacion.invertir = false;
     
@@ -206,12 +158,12 @@ function calculateColorRanges() {
     ranges.maxplayers = { min: 1, mid: 5, max: 10, invertir: false };
     
     // Min playtime (menor = más rápido = verde)
-    const minPlaytimes = numericFields.includes('minplaytime') ? games.map(g => parseFloat(g.minplaytime)).filter(v => !isNaN(v)) : [];
+    const minPlaytimes = valuesOf('minplaytime');
     ranges.minplaytime = calculatePercentiles(minPlaytimes);
     ranges.minplaytime.invertir = true;
     
     // Max playtime (menor = más rápido = verde)
-    const maxPlaytimes = numericFields.includes('maxplaytime') ? games.map(g => parseFloat(g.maxplaytime)).filter(v => !isNaN(v)) : [];
+    const maxPlaytimes = valuesOf('maxplaytime');
     ranges.maxplaytime = calculatePercentiles(maxPlaytimes);
     ranges.maxplaytime.invertir = true;
     
@@ -222,6 +174,38 @@ function calculateColorRanges() {
 }
 
 let colorRanges = null;
+
+// Color de fondo de una celda, según su columna
+function getCellColor(game, column) {
+    const range = colorRanges[column.field];
+    if (range) return getGradientColor(game[column.field], range.min, range.max, range.invertir, range.mid);
+    if (column.category) return getCategoryColor(game[column.field]);
+    if (column.field === 'se_jugar') return getSeJugarColor(game.se_jugar);
+    return '';
+}
+
+// Categoría como texto, o el GIF para GAMBLING
+function formatCategory(category) {
+    if (category === 'GAMBLING') {
+        return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAM/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif">';
+    }
+    return category || '';
+}
+
+function formatComplexity(value) {
+    return isNaN(parseFloat(value)) ? value : parseFloat(value).toFixed(1);
+}
+
+function formatCell(game, column, index) {
+    if (column.category) return formatCategory(game[column.field]);
+    switch (column.field) {
+        case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
+        case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail">`;
+        case 'juego': return `<strong style="font-size: 1.2em">${game.juego}</strong>`;
+        case 'complejidad': return formatComplexity(game.complejidad);
+        default: return game[column.field];
+    }
+}
 
 // Renderizar la tabla
 function renderTable() {
@@ -240,53 +224,12 @@ function renderTable() {
     filteredGames.forEach((game, index) => {
         const row = document.createElement('tr');
         
-        // Calcular colores para cada columna numérica
-        const rankColor = getGradientColor(game.rank, colorRanges.rank.min, colorRanges.rank.max, colorRanges.rank.invertir, colorRanges.rank.mid);
-        const complejidadColor = getGradientColor(game.complejidad, colorRanges.complejidad.min, colorRanges.complejidad.max, colorRanges.complejidad.invertir, colorRanges.complejidad.mid);
-        const calificacionColor = getGradientColor(game.calificacion, colorRanges.calificacion.min, colorRanges.calificacion.max, colorRanges.calificacion.invertir, colorRanges.calificacion.mid);
-        const recommColor = getGradientColor(game.recomm_players, colorRanges.recomm_players.min, colorRanges.recomm_players.max, colorRanges.recomm_players.invertir, colorRanges.recomm_players.mid);
-        const maxPlayersColor = getGradientColor(game.maxplayers, colorRanges.maxplayers.min, colorRanges.maxplayers.max, colorRanges.maxplayers.invertir, colorRanges.maxplayers.mid);
-        const minPlaytimeColor = getGradientColor(game.minplaytime, colorRanges.minplaytime.min, colorRanges.minplaytime.max, colorRanges.minplaytime.invertir, colorRanges.minplaytime.mid);
-        const maxPlaytimeColor = getGradientColor(game.maxplaytime, colorRanges.maxplaytime.min, colorRanges.maxplaytime.max, colorRanges.maxplaytime.invertir, colorRanges.maxplaytime.mid);
-        const minPlayersColor = getGradientColor(game.minplayers, colorRanges.minplayers.min, colorRanges.minplayers.max, colorRanges.minplayers.invertir, colorRanges.minplayers.mid);
-        
-        // Colores para categorías
-        const cat1Color = getCategoryColor(game.categoria);
-        const cat2Color = getCategoryColor(game.categoria2);
-        const cat3Color = getCategoryColor(game.categoria3);
-        
-        // Color para "Sé jugarlo"
-        const seJugarColor = getSeJugarColor(game.se_jugar);
-        
-        // Formatear complejidad a 1 decimal
-        const complejidadFormatted = isNaN(parseFloat(game.complejidad)) ? game.complejidad : parseFloat(game.complejidad).toFixed(1);
-        
-        // Función para mostrar categoría o GIF de GAMBLING
-        const formatCategory = (cat) => {
-            if (cat === 'GAMBLING') {
-                return '<img src="https://media.tenor.com/xy2XPgbXW7cAAAAM/bumbur95-gamba.gif" alt="GAMBLING" class="gambling-gif">';
-            }
-            return cat || '';
-        };
-        
-        row.innerHTML = `
-            <td data-col="0"><strong style="font-size: 1.6em">${index + 1}</strong></td>
-            <td data-col="1"><img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail"></td>
-            <td data-col="2"><strong style="font-size: 1.2em">${game.juego}</strong></td>
-            <td data-col="3" style="background-color: ${rankColor}">${game.rank}</td>
-            <td data-col="4" style="background-color: ${complejidadColor}">${complejidadFormatted}</td>
-            <td data-col="5">${game.trata}</td>
-            <td data-col="6" style="background-color: ${calificacionColor}">${game.calificacion}</td>
-            <td data-col="7" style="background-color: ${recommColor}">${game.recomm_players}</td>
-            <td data-col="8" style="background-color: ${maxPlayersColor}">${game.maxplayers}</td>
-            <td data-col="9" style="background-color: ${minPlaytimeColor}">${game.minplaytime}</td>
-            <td data-col="10" style="background-color: ${maxPlaytimeColor}">${game.maxplaytime}</td>
-            <td data-col="11" style="background-color: ${minPlayersColor}">${game.minplayers}</td>
-            <td data-col="12" data-category="${game.categoria}" style="background-color: ${cat1Color}">${formatCategory(game.categoria)}</td>
-            <td data-col="13" data-category="${game.categoria2}" style="background-color: ${cat2Color}">${formatCategory(game.categoria2)}</td>
-            <td data-col="14" data-category="${game.categoria3}" style="background-color: ${cat3Color}">${formatCategory(game.categoria3)}</td>
-            <td data-col="15" style="background-color: ${seJugarColor}">${game.se_jugar}</td>
-        `;
+        row.innerHTML = COLUMNS.map((column, col) => {
+            const color = getCellColor(game, column);
+            const style = color ? ` style="background-color: ${color}"` : '';
+            const category = column.category ? ` data-category="${game[column.field]}"` : '';
+            return `<td data-col="${col}"${category}${style}>${formatCell(game, column, index)}</td>`;
+        }).join('');
         tbody.appendChild(row);
     });
     
@@ -314,7 +257,7 @@ function sortFilteredGames() {
     const { field } = currentSort;
     if (!field) return;
     
-    const isNumeric = getNumericFields().includes(field);
+    const isNumeric = NUMERIC_FIELDS.includes(field);
     
     filteredGames.sort((a, b) => {
         let valA = a[field];
@@ -378,7 +321,6 @@ function compareValues(gameValue, filterValue, operator) {
 
 // Aplicar filtros
 function applyFilters() {
-    const categoryFields = getCategoryFields().map(categoryField => categoryField.field);
     const filters = {
         rank: document.getElementById('filter-rank').value,
         rankOp: document.getElementById('filter-rank-op').dataset.value,
@@ -395,7 +337,7 @@ function applyFilters() {
     
     filteredGames = games.filter(game => {
         // Para categoría, buscar en las 3 columnas
-        const matchesCategory = filters.categoria === '' || categoryFields.some(field => {
+        const matchesCategory = filters.categoria === '' || CATEGORY_FIELDS.some(field => {
             const categoryValue = (game[field] || '').toLowerCase();
             return categoryValue === filters.categoria;
         });
@@ -468,34 +410,21 @@ function resetSlider(slider) {
 
 // Calcular rangos de sliders desde los datos
 function calculateSliderRanges() {
-    const sliderConfigs = getFilterConfigs().reduce((accumulator, filterConfig) => {
-        accumulator[filterConfig.sliderId] = {
-            field: filterConfig.field,
-            step: filterConfig.step || (filterConfig.field === 'complejidad' ? 0.1 : 1),
-            minOverride: filterConfig.minOverride
-        };
-        return accumulator;
-    }, {});
-    
-    Object.keys(sliderConfigs).forEach(sliderId => {
-        const config = sliderConfigs[sliderId];
-        const slider = document.getElementById(sliderId);
-        if (!slider) return;
+    document.querySelectorAll('.filter-slider').forEach(slider => {
+        const field = slider.dataset.target.replace('filter-', '');
+        const step = Number(slider.getAttribute('step') || 1);
         
         // Obtener valores numéricos válidos
         const values = games
-            .map(g => parseFloat(g[config.field]))
+            .map(g => parseFloat(g[field]))
             .filter(v => !isNaN(v));
         
         if (values.length === 0) return;
         
-        const min = config.minOverride !== undefined ? config.minOverride : Math.min(...values);
+        slider.min = slider.dataset.min ?? Math.min(...values);
         // Redondear hacia arriba al paso, para que el extremo incluya el valor más alto
-        const max = Number((Math.ceil(Math.max(...values) / config.step) * config.step).toFixed(2));
-        
-        slider.min = min;
-        slider.max = max;
-        slider.step = config.step;
+        slider.max = Number((Math.ceil(Math.max(...values) / step) * step).toFixed(2));
+        slider.step = step;
         resetSlider(slider);
     });
 }
@@ -510,23 +439,6 @@ async function loadJsonResource(url) {
 
 async function loadGames() {
     return loadJsonResource('data/games.json');
-}
-
-async function loadCollectionConfig() {
-    try {
-        const loadedConfig = await loadJsonResource('data/collection-config.json');
-        collectionConfig = {
-            ...cloneDefaultCollectionConfig(),
-            ...loadedConfig,
-            categoryFields: loadedConfig.categoryFields || defaultCollectionConfig.categoryFields,
-            columns: loadedConfig.columns || defaultCollectionConfig.columns,
-            filters: loadedConfig.filters || defaultCollectionConfig.filters,
-            defaultHiddenColumns: loadedConfig.defaultHiddenColumns || defaultCollectionConfig.defaultHiddenColumns
-        };
-    } catch (error) {
-        console.error('No se pudo cargar la configuración de la colección:', error);
-        collectionConfig = cloneDefaultCollectionConfig();
-    }
 }
 
 // Sincronizar slider con input
@@ -551,31 +463,59 @@ function syncInputToSlider(input) {
     }
 }
 
+// Categorías únicas de los juegos, en orden alfabético
+function getAllCategories() {
+    const categories = new Set();
+    games.forEach(game => {
+        CATEGORY_FIELDS.forEach(field => {
+            if (game[field]) categories.add(game[field]);
+        });
+    });
+    return Array.from(categories).sort((a, b) =>
+        a.localeCompare(b, 'es', { sensitivity: 'base' })
+    );
+}
+
 // Poblar dropdown de categorías con valores únicos
 function populateCategoryDropdown() {
     const categorySelect = document.getElementById('filter-categoria');
     
-    // Obtener todas las categorías únicas de las columnas configuradas
-    const allCategories = new Set();
-    games.forEach(game => {
-        getCategoryFields().forEach(categoryField => {
-            if (game[categoryField.field]) allCategories.add(game[categoryField.field]);
-        });
-    });
-    
-    // Ordenar alfabéticamente
-    const sortedCategories = Array.from(allCategories).sort((a, b) => 
-        a.localeCompare(b, 'es', { sensitivity: 'base' })
-    );
-    
     // Agregar opciones al select
-    sortedCategories.forEach(cat => {
+    getAllCategories().forEach(cat => {
         const option = document.createElement('option');
         option.value = cat.toLowerCase();
         option.textContent = cat;
         categorySelect.appendChild(option);
     });
 }
+
+// Crear encabezados y menús de columnas
+function buildTableControls() {
+    const headerRow = document.querySelector('#games-table thead tr');
+    const columnsMenu = document.getElementById('columns-options');
+    const freezeMenu = document.getElementById('freeze-options');
+    
+    COLUMNS.forEach((column, col) => {
+        const th = document.createElement('th');
+        th.dataset.col = col;
+        th.textContent = column.sortable ? `${column.label} ↕` : column.label;
+        if (column.sortable) {
+            th.classList.add('sortable');
+            th.dataset.sort = column.field;
+        }
+        if (column.wide) th.classList.add('col-wide');
+        headerRow.appendChild(th);
+        
+        columnsMenu.insertAdjacentHTML('beforeend',
+            `<label><input type="checkbox" data-col="${col}"${column.hidden ? '' : ' checked'}> ${column.label}</label>`);
+        if (col < FREEZABLE_COLUMNS) {
+            freezeMenu.insertAdjacentHTML('beforeend',
+                `<label><input type="radio" name="freeze-col" value="${col}"> ${column.label}</label>`);
+        }
+    });
+}
+
+buildTableControls();
 
 // Event listeners
 document.querySelectorAll('.filter-input').forEach(input => {
@@ -611,55 +551,7 @@ document.querySelectorAll('.sortable').forEach(th => {
 });
 
 // ============ COLUMNAS OCULTAS ============
-let hiddenColumns = new Set(defaultCollectionConfig.defaultHiddenColumns);
-
-function applyCollectionConfigToUI() {
-    const activeConfig = getActiveCollectionConfig();
-    const title = activeConfig.collectionName || defaultCollectionConfig.collectionName;
-    document.title = title;
-
-    const pageTitle = document.querySelector('.container h1');
-    if (pageTitle) {
-        pageTitle.textContent = title;
-    }
-
-    document.querySelectorAll('#columns-options label').forEach(label => {
-        const checkbox = label.querySelector('input[type="checkbox"]');
-        if (!checkbox) return;
-        const columnIndex = parseInt(checkbox.dataset.col);
-        const columnConfig = getColumnConfigByIndex(columnIndex);
-        if (columnConfig) {
-            checkbox.checked = !hiddenColumns.has(columnIndex);
-            label.lastChild.textContent = ` ${columnConfig.label}`;
-        }
-    });
-
-    document.querySelectorAll('#freeze-options label').forEach(label => {
-        const radio = label.querySelector('input[type="radio"]');
-        if (!radio) return;
-        if (radio.value === '-1') {
-            label.lastChild.textContent = ' Ninguna';
-            return;
-        }
-        const columnConfig = getColumnConfigByIndex(parseInt(radio.value));
-        if (columnConfig) {
-            label.lastChild.textContent = ` ${columnConfig.freezeLabel || columnConfig.label}`;
-        }
-    });
-
-    document.querySelectorAll('#games-table th[data-col]').forEach(th => {
-        const columnIndex = parseInt(th.dataset.col);
-        const columnConfig = getColumnConfigByIndex(columnIndex);
-        if (!columnConfig) return;
-
-        const baseLabel = columnConfig.label;
-        if (th.classList.contains('sortable')) {
-            th.textContent = `${baseLabel} ↕`;
-        } else {
-            th.textContent = baseLabel;
-        }
-    });
-}
+const hiddenColumns = new Set(COLUMNS.flatMap((column, col) => column.hidden ? [col] : []));
 
 function applyColumnVisibility() {
     const table = document.getElementById('games-table');
@@ -798,19 +690,7 @@ document.querySelectorAll('input[name="freeze-col"]').forEach(radio => {
 function populateCategoryDescriptions() {
     const container = document.getElementById('category-descriptions');
     
-    // Obtener todas las categorías ordenadas
-    const allCategories = new Set();
-    games.forEach(game => {
-        getCategoryFields().forEach(categoryField => {
-            if (game[categoryField.field]) allCategories.add(game[categoryField.field]);
-        });
-    });
-    
-    const sortedCategories = Array.from(allCategories).sort((a, b) => 
-        a.localeCompare(b, 'es', { sensitivity: 'base' })
-    );
-    
-    container.innerHTML = sortedCategories.map(cat => {
+    container.innerHTML = getAllCategories().map(cat => {
         const info = categoryDescriptions[cat];
         if (!info) {
             return `
@@ -931,12 +811,6 @@ closeInstructionsBtn.addEventListener('touchend', closeInstructions);
 
 async function loadCategoryDescriptions() {
     try {
-        const activeConfig = getActiveCollectionConfig();
-        if (activeConfig.categoryDescriptions) {
-            categoryDescriptions = activeConfig.categoryDescriptions;
-            return;
-        }
-
         categoryDescriptions = await loadJsonResource('data/categories.json');
     } catch (error) {
         console.error('No se pudieron cargar las descripciones de categorías:', error);
@@ -946,8 +820,6 @@ async function loadCategoryDescriptions() {
 
 // Inicializar sliders, dropdown de categorías y ordenar por Juego al cargar
 (async function init() {
-    await loadCollectionConfig();
-
     try {
         games = await loadGames();
     } catch (error) {
@@ -956,11 +828,9 @@ async function loadCategoryDescriptions() {
         document.getElementById('no-results').textContent = 'No se pudieron cargar los juegos. Recarga la página.';
     }
 
-    hiddenColumns = new Set(getActiveCollectionConfig().defaultHiddenColumns || defaultCollectionConfig.defaultHiddenColumns);
     filteredGames = [...games];
     colorRanges = calculateColorRanges();
     await loadCategoryDescriptions();
-    applyCollectionConfigToUI();
     calculateSliderRanges();
     populateCategoryDropdown();
     populateCategoryDescriptions();

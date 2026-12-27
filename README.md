@@ -70,7 +70,6 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   └── js/
 │       └── app.js          # Lógica de filtros, ordenamiento y renderizado
 ├── data/
-│   ├── collection-config.json # Preset editable de columnas, filtros y categorías
 │   ├── games.json             # Base de datos de juegos (array JSON)
 │   └── categories.json        # Descripciones de categorías
 ├── README.md       # Documentación del proyecto
@@ -123,28 +122,7 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 }
 ```
 
-## 🧩 Personalizar Tu Colección
-
-La versión que ves aquí se mantiene como el preset por defecto. El archivo `data/collection-config.json` es la fuente editable principal, y la aplicación conserva un fallback interno para no romper la versión actual.
-
-Para crear tu propia colección sin perder esta base:
-
-1. Copia `data/collection-config.json` y úsalo como plantilla para cambiar el nombre de la colección, las columnas visibles, los labels y los filtros.
-2. Edita `data/games.json` para reemplazar o ampliar la lista de juegos.
-3. Edita `data/categories.json` para cambiar o ampliar las descripciones de categorías.
-4. La app lee los tres archivos de `data/` por HTTP. Si falta `collection-config.json`, usa la configuración interna de respaldo.
-
-### Qué puedes cambiar sin romper el preset
-
-- Renombrar columnas en `data/collection-config.json`.
-- Ocultar o mostrar columnas mediante `defaultHiddenColumns`.
-- Cambiar las etiquetas de categorías en `categoryFields`.
-- Ajustar los campos numéricos usados por los filtros y colores.
-
-### Qué conviene conservar
-
-- Los campos base del juego (`juego`, `imagen`, `rank`, `complejidad`, `trata`, `calificacion`, `recomm_players`, `maxplayers`, `minplaytime`, `maxplaytime`, `minplayers`, `categoria`, `categoria2`, `categoria3`, `se_jugar`) mientras uses esta versión del tablero.
-- El nombre de archivo de `data/games.json`, `data/categories.json` y `data/collection-config.json` si quieres seguir usando el cargador actual sin cambios.
+Las descripciones de las categorías están en `data/categories.json`. Las columnas de la tabla se definen en `COLUMNS`, al inicio de `src/js/app.js`.
 
 ## 🎮 Categorías Disponibles
 
