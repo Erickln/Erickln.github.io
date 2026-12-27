@@ -75,6 +75,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   └── js/
 │       ├── filters.js      # Lógica de filtros y orden (también la usan las pruebas)
 │       └── app.js          # Interfaz: tabla, tarjetas y controles
+├── scripts/check-data.js   # Revisión de los datos
 ├── tests/                  # Pruebas (node --test)
 ├── data/
 │   ├── games.json             # Base de datos de juegos (array JSON)
@@ -131,6 +132,17 @@ Para agregar juegos, edita el archivo `data/games.json` siguiendo esta estructur
 ```
 
 Las descripciones de las categorías están en `data/categories.json`. Las columnas de la tabla se definen en `COLUMNS`, al inicio de `src/js/app.js`.
+
+## ✅ Revisar los datos
+
+Con Node 20 o más reciente, desde la carpeta del proyecto:
+
+```bash
+node scripts/check-data.js   # revisa games.json y categories.json
+node --test                  # pruebas de filtros, orden y revisión de datos
+```
+
+La revisión marca nombres repetidos o casi iguales, imágenes repetidas, rangos imposibles de jugadores o tiempo, valores mal escritos y categorías sin descripción.
 
 ## 🎮 Categorías Disponibles
 
