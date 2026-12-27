@@ -142,6 +142,8 @@ node scripts/check-data.js   # revisa games.json y categories.json
 node --test                  # pruebas de filtros, orden y revisión de datos
 ```
 
+GitHub Actions corre ambos comandos en cada push (ver `.github/workflows/check.yml`). Un fallo aparece con una ✗ roja en GitHub, pero no detiene la publicación de la página.
+
 La revisión marca nombres repetidos o casi iguales, imágenes repetidas, rangos imposibles de jugadores o tiempo, valores mal escritos y categorías sin descripción.
 
 ## 🎮 Categorías Disponibles
