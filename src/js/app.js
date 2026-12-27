@@ -220,9 +220,14 @@ function formatRange(min, max) {
     return min === max ? `${min}` : `${min}–${max}`;
 }
 
+// Minúsculas y sin acentos, para comparar texto escrito a mano
+function normalizeText(value) {
+    return (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 function formatStatus(value) {
-    const normalized = (value || '').toLowerCase().trim();
-    if (normalized === 'sí' || normalized === 'si') return 'Sé jugarlo';
+    const normalized = normalizeText(value);
+    if (normalized === 'si') return 'Sé jugarlo';
     if (normalized === 'no') return 'No sé jugarlo';
     return value || '';
 }
@@ -414,8 +419,12 @@ function applyFilters() {
     const operator = id => document.getElementById(id).dataset.value;
     const players = getSelectedPlayers();
     const category = value('filter-categoria').toLowerCase();
+    const search = normalizeText(value('filter-search'));
+    const onlyKnown = document.getElementById('filter-known').checked;
     
     filteredGames = games.filter(game =>
+        normalizeText(game.juego).includes(search) &&
+        (!onlyKnown || normalizeText(game.se_jugar) === 'si') &&
         (players === null || fitsPlayers(game, players)) &&
         compareValues(game.maxplaytime, value('filter-time'), '<=') &&
         compareValues(game.complejidad, value('filter-complejidad'), operator('filter-complejidad-op')) &&
@@ -434,6 +443,7 @@ function clearFilters() {
     document.querySelectorAll('.filter-input').forEach(input => {
         input.value = '';
     });
+    document.getElementById('filter-known').checked = false;
     
     // Restaurar el operador por defecto de cada filtro
     document.querySelectorAll('.filter-operator').forEach(button => {
@@ -614,6 +624,7 @@ document.querySelectorAll('.filter-input').forEach(input => {
 document.getElementById('filter-categoria').addEventListener('change', applyFilters);
 
 document.getElementById('clear-filters').addEventListener('click', clearFilters);
+document.getElementById('filter-known').addEventListener('change', applyFilters);
 
 document.getElementById('toggle-extra-filters').addEventListener('click', (e) => {
     const button = e.currentTarget;

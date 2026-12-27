@@ -28,6 +28,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 - "¿Cuántos somos?" muestra los juegos que admiten ese número y marca con ★ aquellos donde es el recomendado
 - "¿Cuánto tiempo tenemos?" muestra los juegos cuya partida más larga cabe en ese tiempo
 - Complejidad y rank con operadores configurables (≥, ≤, =)
+- Búsqueda por nombre (sin importar acentos ni mayúsculas) y opción "Solo los que sé jugar"
 - Sliders intuitivos para ajustar valores
 - Filtro por categoría de juego
 - Botón para limpiar todos los filtros
