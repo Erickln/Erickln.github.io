@@ -44,32 +44,35 @@
                 <div class="filter-group">
                     <label for="filter-players">¿Cuántos somos?</label>
                     <input type="number" min="1" inputmode="numeric" id="filter-players" placeholder="Cualquiera" class="filter-input">
-                    <input type="range" id="slider-players" class="filter-slider" data-target="filter-players" data-fields="minplayers maxplayers" data-operator=">=">
+                    <input type="range" id="slider-players" class="filter-slider" data-target="filter-players" aria-label="Deslizador de jugadores" data-fields="minplayers maxplayers" data-operator=">=">
                 </div>
                 <div class="filter-group">
                     <label for="filter-time">¿Cuánto tiempo tenemos? (min)</label>
                     <input type="number" min="1" inputmode="numeric" id="filter-time" placeholder="Cualquiera" class="filter-input">
-                    <input type="range" id="slider-time" class="filter-slider" data-target="filter-time" data-fields="maxplaytime" data-operator="<=">
+                    <input type="range" id="slider-time" class="filter-slider" data-target="filter-time" aria-label="Deslizador de tiempo" data-fields="maxplaytime" data-operator="<=">
                 </div>
                 <button type="button" id="toggle-extra-filters" class="btn-columns btn-more-filters mobile-only" aria-expanded="false">Más filtros ▾</button>
                 <div class="filter-group filter-extra">
-                    <label>Complejidad</label>
+                    <label for="filter-complejidad">Complejidad</label>
                     <div class="filter-row">
-                        <button type="button" id="filter-complejidad-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
+                        <button type="button" id="filter-complejidad-op" data-name="Complejidad" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
                         <input type="number" step="0.01" id="filter-complejidad" placeholder="Valor" class="filter-input">
                     </div>
-                    <input type="range" id="slider-complejidad" class="filter-slider" data-target="filter-complejidad" step="0.1" data-min="1">
+                    <input type="range" id="slider-complejidad" class="filter-slider" data-target="filter-complejidad" aria-label="Deslizador de complejidad" step="0.1" data-min="1">
                 </div>
                 <div class="filter-group filter-extra">
-                    <label>Rank</label>
+                    <label for="filter-rank">Rank</label>
                     <div class="filter-row">
-                        <button type="button" id="filter-rank-op" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
+                        <button type="button" id="filter-rank-op" data-name="Rank" class="filter-operator op-lte" data-value="<=" data-default="<=">≤</button>
                         <input type="number" id="filter-rank" placeholder="Valor" class="filter-input">
                     </div>
-                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank">
+                    <input type="range" id="slider-rank" class="filter-slider" data-target="filter-rank" aria-label="Deslizador de rank">
                 </div>
                 <div class="filter-group filter-group-wide filter-extra">
-                    <label>Categoría <button type="button" id="btn-category-help" class="btn-help">ℹ️</button></label>
+                    <div class="filter-label-row">
+                        <label for="filter-categoria">Categoría</label>
+                        <button type="button" id="btn-category-help" class="btn-help" aria-label="Ver la descripción de las categorías">ℹ️</button>
+                    </div>
                     <select id="filter-categoria" class="filter-input filter-full">
                         <option value="">Todas las categorías</option>
                     </select>
@@ -83,10 +86,10 @@
 
         <!-- Modal de descripciones de categorías -->
         <div id="category-modal" class="modal" style="display: none;">
-            <div class="modal-content">
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="category-title">
                 <div class="modal-header">
-                    <h3>🎲 Descripción de Categorías</h3>
-                    <button type="button" id="close-category-modal" class="modal-close">✕</button>
+                    <h3 id="category-title">🎲 Descripción de Categorías</h3>
+                    <button type="button" id="close-category-modal" class="modal-close" aria-label="Cerrar">✕</button>
                 </div>
                 <div class="modal-body" id="category-descriptions">
                     <!-- Las descripciones se cargarán dinámicamente -->

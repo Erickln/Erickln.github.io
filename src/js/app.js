@@ -54,7 +54,7 @@ function getSeJugarColor(value) {
     const normalized = value.toLowerCase().trim();
     if (normalized === 'sí' || normalized === 'si') return '#1b5e20'; // Verde oscuro - Sí
     if (normalized === 'no') return '#b71c1c'; // Rojo oscuro - No
-    return '#e65100'; // Naranja oscuro - Otro valor
+    return '#bf360c'; // Naranja oscuro - Otro valor
 }
 
 // Calcular percentiles para ignorar valores atípicos
@@ -89,7 +89,7 @@ function getGradientColor(value, min, max, invertir = false, mid = null) {
     
     // Colores: verde (#1b5e20), amarillo oscuro (#b8860b - DarkGoldenrod), rojo (#b71c1c)
     const verde = { r: 27, g: 94, b: 32 };
-    const amarillo = { r: 184, g: 134, b: 11 };
+    const amarillo = { r: 150, g: 108, b: 8 };
     const rojo = { r: 183, g: 28, b: 28 };
     
     if (invertir) {
@@ -206,7 +206,10 @@ function formatIdealBadge(game) {
 }
 
 function formatCell(game, column, index) {
-    if (column.category) return formatCategory(game[column.field]);
+    if (column.category) {
+        const category = game[column.field];
+        return category ? `<button type="button" class="cell-button">${formatCategory(category)}</button>` : '';
+    }
     switch (column.field) {
         case '__index': return `<strong style="font-size: 1.6em">${index + 1}</strong>`;
         case 'imagen': return `<img src="${game.imagen}" alt="${game.juego}" class="game-thumbnail" loading="lazy">`;
@@ -288,7 +291,7 @@ function renderTable() {
         
         row.innerHTML = COLUMNS.map((column, col) => {
             const color = getCellColor(game, column);
-            const style = color ? ` style="background-color: ${color}"` : '';
+            const style = color ? ` style="background-color: ${color}; color: #fff"` : '';
             const category = column.category ? ` data-category="${game[column.field]}"` : '';
             return `<td data-col="${col}"${category}${style}>${formatCell(game, column, index)}</td>`;
         }).join('');
@@ -329,12 +332,14 @@ function updateSortIndicators(activeField) {
     direction.setAttribute('aria-label', currentSort.ascending ? 'Orden ascendente' : 'Orden descendente');
     
     document.querySelectorAll('.sortable').forEach(th => {
-        const field = th.dataset.sort;
-        const baseName = th.textContent.replace(/ [↕↑↓]$/, '');
-        if (field === activeField) {
-            th.textContent = baseName + (currentSort.ascending ? ' ↑' : ' ↓');
+        const button = th.querySelector('button');
+        const baseName = button.textContent.replace(/ [↕↑↓]$/, '');
+        if (th.dataset.sort === activeField) {
+            button.textContent = baseName + (currentSort.ascending ? ' ↑' : ' ↓');
+            th.setAttribute('aria-sort', currentSort.ascending ? 'ascending' : 'descending');
         } else {
-            th.textContent = baseName + ' ↕';
+            button.textContent = baseName + ' ↕';
+            th.removeAttribute('aria-sort');
         }
     });
 }
@@ -402,14 +407,15 @@ function clearFilters() {
 }
 
 const operatorStyles = {
-    '>=': { symbol: '≥', className: 'op-gte' },
-    '<=': { symbol: '≤', className: 'op-lte' },
-    '=': { symbol: '=', className: 'op-eq' }
+    '>=': { symbol: '≥', className: 'op-gte', name: 'mayor o igual' },
+    '<=': { symbol: '≤', className: 'op-lte', name: 'menor o igual' },
+    '=': { symbol: '=', className: 'op-eq', name: 'igual' }
 };
 
 function setOperator(button, operator) {
     button.dataset.value = operator;
     button.textContent = operatorStyles[operator].symbol;
+    button.setAttribute('aria-label', `${button.dataset.name}: ${operatorStyles[operator].name}`);
     button.classList.remove('op-gte', 'op-lte', 'op-eq');
     button.classList.add(operatorStyles[operator].className);
 }
@@ -521,10 +527,13 @@ function buildTableControls() {
     COLUMNS.forEach((column, col) => {
         const th = document.createElement('th');
         th.dataset.col = col;
-        th.textContent = column.sortable ? `${column.label} ↕` : column.label;
         if (column.sortable) {
             th.classList.add('sortable');
             th.dataset.sort = column.field;
+            // El clic del botón llega al encabezado; el botón permite usar el teclado
+            th.innerHTML = `<button type="button" class="sort-button">${column.label} ↕</button>`;
+        } else {
+            th.textContent = column.label;
         }
         if (column.wide) th.classList.add('col-wide');
         headerRow.appendChild(th);
@@ -575,6 +584,7 @@ document.getElementById('toggle-extra-filters').addEventListener('click', (e) =>
 });
 
 document.querySelectorAll('.filter-operator').forEach(button => {
+    setOperator(button, button.dataset.value);
     button.addEventListener('click', () => {
         cycleOperator(button);
         // Con el campo vacío, mover el slider a la posición sin filtrar del nuevo operador
@@ -755,18 +765,20 @@ function populateCategoryDescriptions() {
 }
 
 // Mostrar/ocultar modal
+function closeCategoryModal() {
+    document.getElementById('category-modal').style.display = 'none';
+    document.getElementById('btn-category-help').focus({ preventScroll: true });
+}
+
 document.getElementById('btn-category-help').addEventListener('click', () => {
     document.getElementById('category-modal').style.display = 'flex';
+    document.getElementById('close-category-modal').focus();
 });
 
-document.getElementById('close-category-modal').addEventListener('click', () => {
-    document.getElementById('category-modal').style.display = 'none';
-});
+document.getElementById('close-category-modal').addEventListener('click', closeCategoryModal);
 
 document.getElementById('category-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'category-modal') {
-        document.getElementById('category-modal').style.display = 'none';
-    }
+    if (e.target.id === 'category-modal') closeCategoryModal();
 });
 
 // Tooltip para categorías en la tabla
@@ -837,6 +849,7 @@ function pickRandomGame() {
 function closeRandomModal() {
     randomModal.style.display = 'none';
     tooltip.style.display = 'none';
+    document.getElementById('btn-random').focus({ preventScroll: true });
 }
 
 document.getElementById('btn-random').addEventListener('click', pickRandomGame);
@@ -845,8 +858,12 @@ document.getElementById('close-random-modal').addEventListener('click', closeRan
 randomModal.addEventListener('click', (e) => {
     if (e.target === randomModal) closeRandomModal();
 });
+// Escape cierra la ventana o el aviso que esté abierto
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && randomModal.style.display !== 'none') closeRandomModal();
+    if (e.key !== 'Escape') return;
+    if (randomModal.style.display !== 'none') closeRandomModal();
+    if (document.getElementById('category-modal').style.display !== 'none') closeCategoryModal();
+    tooltip.style.display = 'none';
 });
 
 // Delegación de eventos para las categorías de la tabla y las tarjetas
