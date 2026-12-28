@@ -1,8 +1,7 @@
 name: Actualizar datos de BoardGameGeek
 
+# Sin horario: se corre a mano cuando la página avisa que los datos tienen más de un mes
 on:
-  schedule:
-    - cron: '17 12 * * 1' # lunes, 12:17 UTC
   workflow_dispatch: # botón "Run workflow" en la pestaña Actions
 
 permissions:
@@ -42,7 +41,9 @@ jobs:
         id: commit
         if: env.HAS_TOKEN == 'true'
         run: |
-          if git diff --quiet -- data/games.json; then
+          # La fecha cambia en cada consulta, aunque los juegos queden igual
+          git add data/games.json data/bgg-status.json
+          if git diff --cached --quiet; then
             echo "Sin cambios."
             exit 0
           fi
@@ -50,7 +51,7 @@ jobs:
           owner="^$GITHUB_REPOSITORY_OWNER <"
           git config user.name "$(git log -1 --author="$owner" --format=%an)"
           git config user.email "$(git log -1 --author="$owner" --format=%ae)"
-          git commit -m "Update BoardGameGeek rankings and ratings" data/games.json
+          git commit -m "Update BoardGameGeek rankings and ratings"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # Un push hecho por una Action no publica GitHub Pages por sí solo

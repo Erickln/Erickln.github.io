@@ -135,6 +135,9 @@ async function main() {
     }
 
     if (changesById.size > 0) fs.writeFileSync(file, applyChanges(text, changesById));
+    // La página usa esta fecha para saber si los datos tienen más de un mes
+    const statusFile = path.join(__dirname, '..', 'data', 'bgg-status.json');
+    fs.writeFileSync(statusFile, `${JSON.stringify({ updated: new Date().toISOString() }, null, 4)}\n`);
     console.log(`✓ ${things.size} juegos consultados, ${changesById.size} con cambios.`);
 }
 

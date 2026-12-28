@@ -77,6 +77,7 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 │   │   └── styles.css      # Estilos y diseño responsivo
 │   └── js/
 │       ├── filters.js      # Lógica de filtros y orden (también la usan las pruebas)
+│       ├── data-status.js  # Aviso de datos viejos, en actualización o nuevos
 │       └── app.js          # Interfaz: tabla, tarjetas y controles
 ├── scripts/
 │   ├── check-data.js       # Revisión de los datos
@@ -84,7 +85,8 @@ Facilitar la selección de juegos de mesa según las necesidades del momento:
 ├── tests/                  # Pruebas (node --test)
 ├── data/
 │   ├── games.json             # Base de datos de juegos (array JSON)
-│   └── categories.json        # Descripciones de categorías
+│   ├── categories.json        # Descripciones de categorías
+│   └── bgg-status.json        # Fecha de la última consulta a BGG
 ├── README.md       # Documentación del proyecto
 └── LICENSE         # Licencia del proyecto
 ```
@@ -144,14 +146,20 @@ Las descripciones de las categorías están en `data/categories.json`. Las colum
 
 ## 🔄 Actualización desde BoardGameGeek
 
-Cada lunes, GitHub Actions (`.github/workflows/update-bgg.yml`) consulta BoardGameGeek y actualiza `rank`, `complejidad` y `calificacion`. Si algo cambió, lo guarda en un commit a tu nombre y vuelve a publicar la página. Los demás campos no se tocan. Para un juego nuevo basta poner su `bgg_id` y dejar esos tres campos como `""` (la revisión los marcará hasta que corra la actualización).
+`rank`, `complejidad` y `calificacion` vienen de BoardGameGeek. No hay horario: cuando los datos tienen más de 30 días, la página lo avisa a quien la visita, con un enlace para actualizarlos que solo funciona para el dueño del repositorio. Si nadie la visita, no se actualiza nada.
+
+1. Toca **Actualizar (solo el dueño)** en la página y, en GitHub, **Run workflow**
+2. Mientras corre, la página muestra que se están actualizando los datos, también a otros visitantes
+3. Cuando los datos nuevos ya están publicados, aparece el botón **Recargar**
+
+GitHub Actions (`.github/workflows/update-bgg.yml`) consulta BoardGameGeek, guarda los cambios y la fecha (`data/bgg-status.json`) en un commit a tu nombre y vuelve a publicar la página. Los demás campos no se tocan. Para un juego nuevo basta poner su `bgg_id`, dejar esos tres campos como `""` (la revisión los marcará hasta que corra la actualización) y correr el workflow sin esperar el aviso.
 
 Para activarlo, una sola vez:
 
 1. Registra una aplicación no comercial en https://boardgamegeek.com/applications y espera a que la aprueben
 2. En esa misma página, crea un token para la aplicación y cópialo
 3. Abre https://github.com/Erickln/Erickln.github.io/settings/secrets/actions, toca **New repository secret**, pon `BGG_TOKEN` en *Name*, pega el token en *Secret* y toca **Add secret**. No lo pongas en ningún archivo del repositorio
-4. Abre https://github.com/Erickln/Erickln.github.io/actions/workflows/update-bgg.yml, toca **Run workflow**, deja la rama `main` y confirma con **Run workflow**
+4. Para probarlo: abre https://github.com/Erickln/Erickln.github.io/actions/workflows/update-bgg.yml, toca **Run workflow**, deja la rama `main` y confirma con **Run workflow**
 
 Para ver si funcionó, abre la ejecución, luego el trabajo **update** y el paso **Consultar BoardGameGeek**. Al final dice cuántos juegos consultó y cuántos cambiaron. Las líneas con `?` son nombres que en BGG se escriben distinto: revisa que sean el mismo juego.
 
@@ -167,7 +175,7 @@ Si algo falla:
 
 Los commits de la actualización llegan a GitHub, así que corre `git pull` antes de editar en tu computadora.
 
-Sin el secreto, el proceso termina sin hacer nada. Los horarios solo corren desde la rama principal. BoardGameGeek pide que las páginas públicas que usan su API muestren el logo "Powered by BGG" enlazado a su sitio; todavía falta agregarlo.
+Sin el secreto, el proceso termina sin hacer nada. BoardGameGeek pide que las páginas públicas que usan su API muestren el logo "Powered by BGG" enlazado a su sitio; todavía falta agregarlo.
 
 ## ✅ Revisar los datos
 

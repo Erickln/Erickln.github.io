@@ -494,7 +494,8 @@ function calculateSliderRanges() {
 }
 
 async function loadJsonResource(url) {
-    const response = await fetch(url);
+    // Preguntar al servidor si cambió, para que "Recargar" muestre los datos nuevos
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
     }

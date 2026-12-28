@@ -651,6 +651,74 @@ tbody tr:nth-child(even) {
     color: var(--text-secondary);
 }
 
+/* Aviso sobre los datos de BoardGameGeek */
+.data-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    background-color: var(--bg-tertiary);
+}
+
+.data-status[hidden] {
+    display: none;
+}
+
+.data-status span {
+    flex: 1 1 200px;
+}
+
+/* En el aviso flotante los botones van junto al texto, sin bajar a otra línea */
+.data-status.is-live span {
+    flex-basis: 0;
+}
+
+.data-status a,
+.data-status button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.data-status a {
+    color: var(--accent-text);
+}
+
+.data-status button {
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: none;
+    cursor: pointer;
+}
+
+.data-status .data-status-reload {
+    border-color: var(--accent-color);
+    color: #fff;
+    background-color: var(--accent-strong);
+}
+
+/* Durante una actualización queda a la vista, sin tapar el botón de volver arriba */
+.data-status.is-live {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 950;
+    max-width: 520px;
+    margin: 0 auto;
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
 .page-footer {
     /* El margen inferior deja libre el botón de volver arriba */
     padding: 16px 0 calc(64px + env(safe-area-inset-bottom));
