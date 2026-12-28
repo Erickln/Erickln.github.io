@@ -761,8 +761,10 @@ tbody tr:nth-child(even) {
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--text-primary);
-    font-size: 14px;
+    color: var(--accent-text);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     padding: 0 4px;
     vertical-align: middle;
 }
@@ -1154,6 +1156,10 @@ td[data-category]:hover {
     .desktop-only,
     .filters:not(.show-extra) .filter-extra {
         display: none;
+    }
+    
+    .btn-help {
+        min-height: 44px;
     }
 }
 
