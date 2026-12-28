@@ -149,9 +149,23 @@ Cada lunes, GitHub Actions (`.github/workflows/update-bgg.yml`) consulta BoardGa
 Para activarlo, una sola vez:
 
 1. Registra una aplicación no comercial en https://boardgamegeek.com/applications y espera a que la aprueben
-2. Crea un token para esa aplicación
-3. En GitHub, ve a **Settings → Secrets and variables → Actions** y agrega un secreto llamado `BGG_TOKEN` con el token. No lo pongas en ningún archivo del repositorio
-4. Para probarlo sin esperar al lunes: pestaña **Actions** → **Actualizar datos de BoardGameGeek** → **Run workflow**
+2. En esa misma página, crea un token para la aplicación y cópialo
+3. Abre https://github.com/Erickln/Erickln.github.io/settings/secrets/actions, toca **New repository secret**, pon `BGG_TOKEN` en *Name*, pega el token en *Secret* y toca **Add secret**. No lo pongas en ningún archivo del repositorio
+4. Abre https://github.com/Erickln/Erickln.github.io/actions/workflows/update-bgg.yml, toca **Run workflow**, deja la rama `main` y confirma con **Run workflow**
+
+Para ver si funcionó, abre la ejecución, luego el trabajo **update** y el paso **Consultar BoardGameGeek**. Al final dice cuántos juegos consultó y cuántos cambiaron. Las líneas con `?` son nombres que en BGG se escriben distinto: revisa que sean el mismo juego.
+
+Si algo falla:
+
+| Mensaje | Qué hacer |
+|---|---|
+| "Falta el secreto BGG_TOKEN" | Revisa que el secreto se llame exactamente `BGG_TOKEN` |
+| "BGG rechazó el token" | Crea un token nuevo y reemplaza el secreto |
+| "No se pudo consultar BGG" | BGG está ocupado; vuelve a correrlo más tarde |
+| Falla **Revisar datos y pruebas** | El mensaje dice qué dato de `games.json` corregir |
+| Falla **Publicar la página** | Los datos ya se guardaron; haz cualquier push a `main` para publicarlos |
+
+Los commits de la actualización llegan a GitHub, así que corre `git pull` antes de editar en tu computadora.
 
 Sin el secreto, el proceso termina sin hacer nada. Los horarios solo corren desde la rama principal. BoardGameGeek pide que las páginas públicas que usan su API muestren el logo "Powered by BGG" enlazado a su sitio; todavía falta agregarlo.
 
